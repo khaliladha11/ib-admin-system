@@ -9,7 +9,7 @@ import tseslint from 'typescript-eslint';
 export default tseslint.config(
   {
     // legacy/ adalah arsip skripsi: tidak di-lint (lihat CLAUDE.md).
-    ignores: ['legacy/**', '**/dist/**', '**/coverage/**', 'docs/**'],
+    ignores: ['legacy/**', '**/dist/**', '**/coverage/**', 'docs/**', 'portfolio/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
