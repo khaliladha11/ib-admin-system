@@ -4,6 +4,10 @@
 {
 	local_certs
 	skip_install_trust
+	# Matikan pengalihan otomatis http → https (308) bawaan Caddy. Pengalihan itu didahulukan
+	# daripada blok http:// di bawah, sehingga /sertifikat ikut dialihkan ke https, padahal HP baru
+	# mempercayai https SETELAH sertifikat itu terpasang. Alamat lain tetap dialihkan oleh blok http://.
+	auto_https disable_redirects
 	# HP membuka lewat alamat IP (tanpa nama host): pakai sertifikat untuk IP ini.
 	default_sni {$POS_HOST}
 }

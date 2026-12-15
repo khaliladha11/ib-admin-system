@@ -134,6 +134,7 @@ inseminator, dan admin kelompok/dinas.
 - Server latihan: `DEMO_MODE=1` di `.env`; `pnpm db:demo-reset` / `./scripts/pos.sh reset-demo`.
 - Pos IB: `docker compose up -d --build` (butuh `POS_HOST` di `.env`), `scripts/install.sh` (Linux/Pi
   satu baris), `scripts/pos.sh` (mulai/berhenti/alamat/cadangkan/pulihkan/sertifikat/perbarui).
+  `scripts/test-caddy.sh` (butuh Docker) menguji `deploy/Caddyfile` dengan Caddy sungguhan (juga di CI).
   `pnpm db:backup` (atau `db:backup daftar`) dan `pnpm db:restore <file>` (server dimatikan dulu).
 - `pnpm db:migrate` — jalankan migrasi (`DATABASE_URL`, bawaan `apps/server/data/ib.sqlite`)
 - `pnpm db:seed` — isi data contoh fiktif; `pnpm db:seed --reset` untuk mengisi ulang

@@ -21,6 +21,13 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
   - tanda "sudah dilaporkan" yang ikut sinkron;
   - ID pemilik dan ID hewan iSIKHNAS yang kosong bisa diisi langsung di halaman itu.
 
+### Diperbaiki
+
+- Pos IB (4.3): `http://<IP>/sertifikat` tidak lagi dialihkan ke https (308), sehingga HP bisa
+  mengunduh sertifikat root lewat http. Pengalihan otomatis Caddy dimatikan
+  (`auto_https disable_redirects`); alamat http lain tetap dialihkan ke https (301).
+- Tes otomatis konfigurasi Caddy (`scripts/test-caddy.sh`, job CI "Konfigurasi Caddy pos").
+
 ## [1.0.0] - 2026-11-27
 
 Rilis open-source pertama **IB Ternak**.
