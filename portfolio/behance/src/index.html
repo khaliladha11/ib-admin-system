@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>IB Ternak – Behance modules</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 00 Behance cover (808×632) -->
+    <section class="module wash cover-808" id="cover">
+      <p class="eyebrow">Case study · Thesis to product</p>
+      <h1 style="font-size: 76px">IB <em>Ternak</em></h1>
+      <p class="muted" style="font-size: 22px; max-width: 420px; margin-top: 14px">
+        An offline-first app for recording cattle reproduction, rebuilt from my undergraduate
+        thesis.
+      </p>
+      <div class="browser" style="position: absolute; left: 56px; bottom: -40px; width: 520px">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="../../../docs/screenshots/2.4-sesudah-pc-01-ringkasan.png" alt="" />
+      </div>
+      <div
+        class="phone"
+        style="
+          position: absolute;
+          right: 56px;
+          top: 64px;
+          width: 210px;
+          padding: 9px;
+          border-radius: 34px;
+        "
+      >
+        <img
+          src="../../../docs/screenshots/2.4-sesudah-hp-02-hari-ini.png"
+          alt=""
+          style="border-radius: 26px"
+        />
+      </div>
+    </section>
+
+    <!-- 01 Hero -->
+    <section class="module wash" id="m01-hero">
+      <p class="eyebrow">UI/UX · Full-stack · Thesis to product</p>
+      <h1>IB <em>Ternak</em></h1>
+      <p class="lead" style="max-width: 820px">
+        From a thesis prototype to an offline-first app that helps farmers, inseminators, and
+        livestock offices keep track of every cow's reproductive cycle, even without a signal.
+      </p>
+      <div class="tags mt-s">
+        <span class="tag straw">Progressive Web App</span>
+        <span class="tag">Offline-first</span>
+        <span class="tag">Mobile-first</span>
+        <span class="tag">Open source</span>
+      </div>
+      <div class="hero-stage">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>IB Ternak · Ringkasan (Summary)</span></div>
+          <img
+            src="../../../docs/screenshots/2.4-sesudah-pc-01-ringkasan.png"
+            alt="Admin summary"
+          />
+        </div>
+        <div class="phone" style="left: 760px; top: 0; width: 270px">
+          <img src="../../../docs/screenshots/2.4-sesudah-hp-02-hari-ini.png" alt="Today screen" />
+        </div>
+        <div class="phone" style="left: 1010px; top: 70px; width: 250px">
+          <img
+            src="../../../docs/screenshots/3.2-hp-03-profil-dari-scan.png"
+            alt="Cow profile after scanning"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Overview -->
+    <section class="module" id="m02-overview">
+      <p class="eyebrow">Overview</p>
+      <h2>Artificial insemination works best when <em>nobody loses track</em> of a cow.</h2>
+      <p class="lead">
+        Artificial insemination (<b>AI</b>, or <i>Inseminasi Buatan / IB</i> in Indonesian) is one
+        of Indonesia's main tools for growing its cattle population. Each cow goes through a cycle
+        of heat, insemination, pregnancy check, and birth, and several people record it: farmers,
+        field inseminators, and the livestock office.
+      </p>
+      <div class="g4 mt-l grid">
+        <div>
+          <h3>My role</h3>
+          <p class="muted">Research, UX &amp; UI design, full-stack development, testing</p>
+        </div>
+        <div>
+          <h3>Timeline</h3>
+          <p class="muted">Thesis: May – Aug 2025<br />Rebuild: Nov 2026</p>
+        </div>
+        <div>
+          <h3>Platform</h3>
+          <p class="muted">Web (thesis) → installable PWA for Android phones and PCs</p>
+        </div>
+        <div>
+          <h3>Context</h3>
+          <p class="muted">Undergraduate thesis, Computer Science, IPB University</p>
+        </div>
+      </div>
+      <div class="g2 mt-l grid">
+        <div class="card line">
+          <span class="tag red">2025 · Thesis version</span>
+          <h3 class="mt-s">Web-based AI request system</h3>
+          <p class="muted">
+            Digitised the request process between the agency admin and inseminators: submit, verify,
+            assign, report, follow up.
+          </p>
+          <p class="small muted mt-s">React · Vite · Express · PostgreSQL</p>
+        </div>
+        <div class="card line">
+          <span class="tag straw">2026 · IB Ternak v1.0</span>
+          <h3 class="mt-s">Offline-first reproduction records</h3>
+          <p class="muted">
+            Rebuilt around the cow instead of the request: works in the barn without internet and
+            syncs when a signal returns.
+          </p>
+          <p class="small muted mt-s">
+            React · TypeScript · Tailwind · IndexedDB · Hono · SQLite · Playwright
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Problem & research -->
+    <section class="module field" id="m03-problem">
+      <p class="eyebrow">The problem</p>
+      <h2>Requests on paper and chat meant <em>delays, errors, and weak coordination</em>.</h2>
+      <div class="g2 mt-l grid" style="align-items: start">
+        <div>
+          <p class="lead" style="margin-top: 0">
+            AI requests used to be administered manually. The thesis found that this caused service
+            delays, data errors, and weak coordination between the agency admin who manages the
+            service and the inseminators in the field. Its question was simple:
+            <b
+              >can one shared system automate the whole request process, from submission to the
+              final result?</b
+            >
+          </p>
+          <ul class="clean mt-m">
+            <li>Slow, manual request administration</li>
+            <li>Errors in recorded data</li>
+            <li>Weak coordination between office and field</li>
+            <li>No single place to track whether a request succeeded</li>
+          </ul>
+        </div>
+        <div class="grid" style="gap: 20px">
+          <div class="card">
+            <span class="tag">Stakeholder</span>
+            <h3 class="mt-s">Agency admin</h3>
+            <p class="muted">Verifies requests, assigns inseminators, monitors overdue reports.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Stakeholder</span>
+            <h3 class="mt-s">Inseminator</h3>
+            <p class="muted">
+              Receives tasks, performs AI and checks, reports results from the field.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag">Stakeholder</span>
+            <h3 class="mt-s">Farmer</h3>
+            <p class="muted">Notices heat, requests service, reports pregnancy and birth.</p>
+          </div>
+          <div class="card line" style="background: transparent">
+            <h3>Method</h3>
+            <p class="muted">
+              <b>Prototyping</b>: short build–review cycles with user feedback, then
+              <b>black-box testing</b> to verify every feature against the requirements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Timeline -->
+    <section class="module" id="m04-timeline">
+      <p class="eyebrow">The journey</p>
+      <h2>Four thesis iterations, <em>one rebuild</em>.</h2>
+      <p class="lead">
+        Each prototyping cycle added what users asked for next. The colours tell the story: green in
+        the first versions, a red refresh in V3, and the new field-friendly green of IB Ternak.
+      </p>
+      <div class="timeline">
+        <div class="step">
+          <span class="dot" style="background: var(--legacy-green)"></span>
+          <p class="date">30 May 2025</p>
+          <h3>V1</h3>
+          <p>Login, request list, verify or reject, request detail.</p>
+        </div>
+        <div class="step">
+          <span class="dot" style="background: #6eaf5a"></span>
+          <p class="date">20 Jun 2025</p>
+          <h3>V2</h3>
+          <p>Inseminator dashboard, start-AI flow, reassign officer, follow-up checkups.</p>
+        </div>
+        <div class="step">
+          <span class="dot" style="background: #d6512e"></span>
+          <p class="date">Jun – Jul 2025</p>
+          <h3>V3</h3>
+          <p>Reminders on three time windows, priority panel, new red visual style.</p>
+        </div>
+        <div class="step">
+          <span class="dot" style="background: var(--legacy-red)"></span>
+          <p class="date">6 Aug 2025</p>
+          <h3>V3.1</h3>
+          <p>Card-based detail pages and refined layouts. Final thesis version.</p>
+        </div>
+        <div class="step">
+          <span class="dot" style="background: #8a8f86"></span>
+          <p class="date">Nov 2025</p>
+          <h3>Graduated</h3>
+          <p>Thesis defended. Code archived as <b>v3.1-legacy</b>.</p>
+        </div>
+        <div class="step">
+          <span class="dot" style="background: var(--leaf)"></span>
+          <p class="date">Nov 2026</p>
+          <h3>IB Ternak 1.0</h3>
+          <p>Rebuilt offline-first and open-sourced under AGPL-3.0.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 V1 & V2 -->
+    <section class="module field" id="m05-v1-v2">
+      <p class="eyebrow">Thesis versions · V1 → V2</p>
+      <h2>Getting the <em>basic workflow</em> online.</h2>
+      <div class="g2 mt-l grid">
+        <div>
+          <span class="tag" style="background: #dff3e7; color: #16733f">V1 · May 2025</span>
+          <div class="browser mt-s">
+            <div class="bar"><i></i><i></i><i></i><span>Admin dashboard</span></div>
+            <img src="../out/legacy/v1-02-admin.png" alt="V1 admin dashboard" />
+          </div>
+          <div class="browser mt-s">
+            <div class="bar"><i></i><i></i><i></i><span>Request detail</span></div>
+            <img src="../out/legacy/v1-03-detail.png" alt="V1 request detail" />
+          </div>
+          <ul class="clean mt-m small">
+            <li>Admin sees every request with status, date filter, and search</li>
+            <li>Verify or reject a request from its detail page</li>
+            <li>The inseminator dashboard was still a placeholder</li>
+          </ul>
+        </div>
+        <div>
+          <span class="tag" style="background: #dff3e7; color: #16733f">V2 · June 2025</span>
+          <div class="browser mt-s">
+            <div class="bar"><i></i><i></i><i></i><span>Admin dashboard</span></div>
+            <img src="../out/legacy/v2-02-admin.png" alt="V2 admin dashboard" />
+          </div>
+          <div class="browser mt-s">
+            <div class="bar"><i></i><i></i><i></i><span>Inseminator tasks</span></div>
+            <img src="../out/legacy/v2-04-petugas.png" alt="V2 inseminator dashboard" />
+          </div>
+          <ul class="clean mt-m small">
+            <li>New: follow-up checkups (pregnancy, birth) waiting for assignment</li>
+            <li>Inseminators get their own task list and start the AI process</li>
+            <li>Admin can replace an officer who does not respond</li>
+          </ul>
+        </div>
+      </div>
+      <p class="caption mt-m">
+        Screenshots re-captured in 2026 by running each version from its original Git commit with
+        fictional sample data. Interface text is in Indonesian.
+      </p>
+    </section>
+
+    <!-- 06 V3 & V3.1 -->
+    <section class="module" id="m06-v3">
+      <p class="eyebrow">Thesis versions · V3 → V3.1</p>
+      <h2>Making <em>late reports</em> impossible to miss.</h2>
+      <div class="g2 mt-l grid">
+        <div>
+          <span class="tag red">V3 · June – July 2025</span>
+          <div class="browser mt-s">
+            <div class="bar"><i></i><i></i><i></i><span>Admin dashboard</span></div>
+            <img src="../out/legacy/v3-02-admin.png" alt="V3 admin dashboard" />
+          </div>
+          <ul class="clean red mt-m small">
+            <li>
+              Reminders on three time windows: officer not started (30 min), report late (24 h), AI
+              result missing (3 months)
+            </li>
+            <li>"Priority" panel highlights requests waiting for a report</li>
+            <li>A bolder red visual identity and success/error dialogs</li>
+          </ul>
+        </div>
+        <div>
+          <span class="tag red">V3.1 · August 2025 · final</span>
+          <div class="browser mt-s">
+            <div class="bar"><i></i><i></i><i></i><span>Request detail</span></div>
+            <img src="../out/legacy/v31-03-detail.png" alt="V3.1 request detail" />
+          </div>
+          <ul class="clean red mt-m small">
+            <li>Request detail reorganised into cards: farmer, request, officer, IB report</li>
+            <li>"Remind farmer" action right next to the warning</li>
+            <li>This version was tested with black-box testing and defended</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Lessons -->
+    <section class="module field" id="m07-lessons">
+      <p class="eyebrow">Looking back</p>
+      <h2>What the thesis version <em>taught me</em>.</h2>
+      <p class="lead">
+        A year later I reviewed the thesis code line by line. It worked for the defence, but field
+        use needed more. Each finding became a rule for the rebuild.
+      </p>
+      <div class="mt-l grid" style="gap: 18px">
+        <div class="lesson">
+          <div class="card old">
+            <h3>Routes without authorization</h3>
+            <p>Login existed, but API routes did not check who was calling.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="card new">
+            <h3>Role and area checked on every route</h3>
+            <p>Data outside your area simply does not exist for you.</p>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="card old">
+            <h3>Reports overwrote each other</h3>
+            <p>A farmer's note could replace the officer's AI report.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="card new">
+            <h3>Append-only events</h3>
+            <p>Corrections are new entries; history is never overwritten.</p>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="card old">
+            <h3>The 9-month birth reminder never fired</h3>
+            <p>Reminder flags were stored, and one deadline was never filled in.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="card new">
+            <h3>Status and reminders are calculated</h3>
+            <p>Derived from the cow's events every time, with unit tests.</p>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="card old">
+            <h3>Online-only, desktop-first</h3>
+            <p>Barns and fields often have no signal.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="card new">
+            <h3>Offline-first, mobile-first</h3>
+            <p>Record everything on the phone; sync later, safely.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Principles & flow -->
+    <section class="module dark" id="m08-principles">
+      <p class="eyebrow">The rebuild</p>
+      <h2>Designed around <em>the cow</em>, not the request.</h2>
+      <div class="g4 mt-l grid">
+        <div class="card">
+          <h3>Offline-first</h3>
+          <p class="muted small">Every record is saved on the phone first and sent when online.</p>
+        </div>
+        <div class="card">
+          <h3>Mobile-first</h3>
+          <p class="muted small">Built for 5.5" Android phones; the PC is for recap and admin.</p>
+        </div>
+        <div class="card">
+          <h3>Cow at the centre</h3>
+          <p class="muted small">Each cow's status is computed from its own history of events.</p>
+        </div>
+        <div class="card">
+          <h3>iSIKHNAS-aligned</h3>
+          <p class="muted small">Same event codes as Indonesia's national livestock system.</p>
+        </div>
+      </div>
+      <p class="eyebrow mt-l">The reproductive cycle the app follows</p>
+      <div class="flow" style="color: var(--ink)">
+        <div class="node"><code>BH</code><b>Heat</b><span>Farmer notices signs</span></div>
+        <div class="sep">→</div>
+        <div class="node"><code>IB</code><b>Insemination</b><span>Straw, bull, batch</span></div>
+        <div class="sep">→</div>
+        <div class="node"><code>PKB</code><b>Pregnancy check</b><span>~60 days after AI</span></div>
+        <div class="sep">→</div>
+        <div class="node"><code>LH</code><b>Birth</b><span>Calf registered</span></div>
+      </div>
+      <p class="muted small mt-s">
+        Plus miscarriage (KGG) and body weight (BB). Overdue results trigger reminders after 3
+        months, and births are flagged once past the expected due date.
+      </p>
+    </section>
+
+    <!-- 09 Design system -->
+    <section class="module wash" id="m09-design">
+      <p class="eyebrow">Design system</p>
+      <h2>Readable in <em>bright sunlight</em>, easy with gloves on.</h2>
+      <div class="g4 mt-l grid">
+        <div class="swatch">
+          <div class="chip" style="background: #2e6b34"></div>
+          <div><b>Leaf</b>#2E6B34 · primary</div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background: #e2f05c"></div>
+          <div><b>Straw</b>#E2F05C · accent</div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background: linear-gradient(180deg, #e6f0f8, #eef5d2)"></div>
+          <div><b>Morning field</b>Sky → lime wash</div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background: #14261a"></div>
+          <div><b>Ink</b>#14261A · text</div>
+        </div>
+      </div>
+      <div class="g2 mt-l grid" style="align-items: start">
+        <div class="card">
+          <p class="muted small">Display · Instrument Serif</p>
+          <p style="font-family: 'Instrument Serif'; font-size: 64px; line-height: 1">Hari ini</p>
+          <p class="muted small mt-m">Interface · Atkinson Hyperlegible Next</p>
+          <p style="font-size: 30px; font-weight: 700">Catat IB · Simpan</p>
+          <p class="muted small mt-s">
+            A typeface designed for low-vision readers keeps similar letters (I, l, 1) distinct.
+          </p>
+        </div>
+        <div class="card">
+          <ul class="clean">
+            <li><b>44 px minimum</b> touch targets, checked automatically in end-to-end tests</li>
+            <li><b>WCAG AA contrast</b> for every colour token, plus a high-contrast mode</li>
+            <li>Status is always <b>icon + text</b>, never colour alone</li>
+            <li>Plain Indonesian wording for farmers and officers</li>
+            <li>The IB form fits <b>one 360 × 740 screen</b> without scrolling</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Mobile -->
+    <section class="module" id="m10-mobile">
+      <p class="eyebrow">In the field</p>
+      <h2>Everything an inseminator needs, <em>in one hand</em>.</h2>
+      <div class="g4 mt-l grid" style="gap: 28px; align-items: start">
+        <div>
+          <div class="phone" style="width: 100%">
+            <img src="../../../docs/screenshots/2.4-sesudah-hp-02-hari-ini.png" alt="Today" />
+          </div>
+          <p class="caption"><b>Today.</b> Cows that need attention: expected heat, checks due.</p>
+        </div>
+        <div>
+          <div class="phone" style="width: 100%">
+            <img src="../../../docs/screenshots/2.4-sesudah-hp-05-profil.png" alt="Cow profile" />
+          </div>
+          <p class="caption"><b>Cow profile.</b> Current status, cycle track, and full history.</p>
+        </div>
+        <div>
+          <div class="phone" style="width: 100%">
+            <img src="../../../docs/screenshots/2.4-sesudah-hp-06-catat-ib.png" alt="Record AI" />
+          </div>
+          <p class="caption"><b>Record AI.</b> Straw pre-filled from stock and the last visit.</p>
+        </div>
+        <div>
+          <div class="phone" style="width: 100%">
+            <img src="../../../docs/screenshots/3.2-hp-03-profil-dari-scan.png" alt="Scan" />
+          </div>
+          <p class="caption">
+            <b>Scan the ear tag.</b> A QR scan opens the cow with quick actions.
+          </p>
+        </div>
+      </div>
+      <div class="g4 mt-l grid" style="gap: 28px; align-items: start">
+        <div>
+          <div class="phone" style="width: 100%">
+            <img src="../../../docs/screenshots/4.1-hp-01-offline-tersimpan.png" alt="Offline" />
+          </div>
+          <p class="caption">
+            <b>No signal? Still saved.</b> Records queue on the phone and sync later.
+          </p>
+        </div>
+        <div>
+          <div class="phone" style="width: 100%">
+            <img src="../../../docs/screenshots/4.2-hp-01-perlu-dicek.png" alt="Needs review" />
+          </div>
+          <p class="caption">
+            <b>Conflicts made visible.</b> If two phones disagree, nothing is lost.
+          </p>
+        </div>
+        <div>
+          <div class="phone" style="width: 100%">
+            <img src="../../../docs/screenshots/6.3-hp-01-pesan.png" alt="iSIKHNAS messages" />
+          </div>
+          <p class="caption"><b>iSIKHNAS reports.</b> Ready-to-send SMS for the national system.</p>
+        </div>
+        <div>
+          <div class="phone" style="width: 100%">
+            <img src="../../../docs/screenshots/2.4-sesudah-hp-01-masuk.png" alt="Sign in" />
+          </div>
+          <p class="caption"><b>Sign in once.</b> Then open the app with a 4–6 digit PIN.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 Admin -->
+    <section class="module field" id="m11-admin">
+      <p class="eyebrow">At the office</p>
+      <h2>A calm dashboard for <em>group and agency admins</em>.</h2>
+      <div class="browser mt-l">
+        <div class="bar"><i></i><i></i><i></i><span>Ringkasan (Summary)</span></div>
+        <img src="../../../docs/screenshots/2.4-sesudah-pc-01-ringkasan.png" alt="Summary" />
+      </div>
+      <p class="caption">
+        <b>Summary.</b> Requests waiting for verification, AI this month, pregnant cows, and late
+        reports at a glance.
+      </p>
+      <div class="g2 mt-m grid">
+        <div>
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span>Tindak lanjut (Follow-ups)</span></div>
+            <img src="../../../docs/screenshots/5.1-pc-01-masukan-admin.png" alt="Follow-ups" />
+          </div>
+          <p class="caption">
+            <b>Follow-ups.</b> Late reports with a pre-written WhatsApp reminder, plus feedback from
+            pilot users.
+          </p>
+        </div>
+        <div>
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span>Laporan (Reports)</span></div>
+            <img src="../../../docs/screenshots/6.2-pc-01-laporan.png" alt="Reports" />
+          </div>
+          <p class="caption">
+            <b>Reports.</b> Service per conception and conception rate per officer, village, and
+            month, exportable to Excel and PDF.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 More features -->
+    <section class="module" id="m12-features">
+      <p class="eyebrow">Beyond the screens</p>
+      <h2>Built to run <em>at a village post</em>, not just in the cloud.</h2>
+      <div class="g3 mt-l grid" style="align-items: start">
+        <div class="card line">
+          <img
+            src="../../../docs/screenshots/3.1-a4-24-label.png"
+            alt="QR labels"
+            style="
+              width: 100%;
+              height: 300px;
+              object-fit: cover;
+              object-position: top;
+              border-radius: 12px;
+              border: 1px solid var(--line);
+            "
+          />
+          <h3 class="mt-s">QR ear-tag labels</h3>
+          <p class="muted small">
+            Print 24 or 40 unique codes per A4 sheet, generated on the phone.
+          </p>
+        </div>
+        <div class="card line">
+          <img
+            src="../../../docs/screenshots/4.3-pc-01-pos.png"
+            alt="Village post server"
+            style="
+              width: 100%;
+              height: 300px;
+              object-fit: cover;
+              object-position: top left;
+              border-radius: 12px;
+              border: 1px solid var(--line);
+            "
+          />
+          <h3 class="mt-s">Local server for a village post</h3>
+          <p class="muted small">
+            Designed to run on a Raspberry Pi or old PC and serve every phone on the post's Wi-Fi,
+            with daily backups.
+          </p>
+        </div>
+        <div class="card line">
+          <img
+            src="../../../docs/screenshots/5.1-hp-01-masukan.png"
+            alt="Feedback form"
+            style="
+              width: 100%;
+              height: 300px;
+              object-fit: cover;
+              object-position: top;
+              border-radius: 12px;
+              border: 1px solid var(--line);
+            "
+          />
+          <h3 class="mt-s">Ready for field trials</h3>
+          <p class="muted small">
+            Resettable demo data, in-app feedback, printable guides, and a UAT script.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 Before / after -->
+    <section class="module wash" id="m13-outcomes">
+      <p class="eyebrow">Before &amp; after</p>
+      <h2>From a working prototype to <em>a tool for the field</em>.</h2>
+      <div class="ba mt-l">
+        <div class="card">
+          <span class="tag red">Thesis · V3.1</span>
+          <table class="mt-s">
+            <tr>
+              <th>Users</th>
+              <td>Admin and inseminator</td>
+            </tr>
+            <tr>
+              <th>Connectivity</th>
+              <td>Online only</td>
+            </tr>
+            <tr>
+              <th>Data model</th>
+              <td>One record per request</td>
+            </tr>
+            <tr>
+              <th>Reminders</th>
+              <td>Stored flags, refreshed when the admin opens the dashboard</td>
+            </tr>
+            <tr>
+              <th>Security</th>
+              <td>Roles checked in the browser</td>
+            </tr>
+            <tr>
+              <th>Tests</th>
+              <td>Manual black-box testing</td>
+            </tr>
+          </table>
+        </div>
+        <div class="card">
+          <span class="tag straw">IB Ternak · v1.0</span>
+          <table class="mt-s">
+            <tr>
+              <th>Users</th>
+              <td>Farmer, inseminator, group admin, agency admin</td>
+            </tr>
+            <tr>
+              <th>Connectivity</th>
+              <td>Works offline, conflict-safe sync</td>
+            </tr>
+            <tr>
+              <th>Data model</th>
+              <td>Every cow with its full event history</td>
+            </tr>
+            <tr>
+              <th>Reminders</th>
+              <td>Calculated from real event dates</td>
+            </tr>
+            <tr>
+              <th>Security</th>
+              <td>Role and area checks on every API route</td>
+            </tr>
+            <tr>
+              <th>Tests</th>
+              <td>649 unit tests + 26 end-to-end flows</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      <div class="g4 mt-l grid">
+        <div class="stat"><b>4</b><span>user roles, each with its own view</span></div>
+        <div class="stat"><b>100%</b><span>of recording works without a signal</span></div>
+        <div class="stat"><b>675</b><span>automated tests: unit and end-to-end</span></div>
+        <div class="stat"><b>AGPL</b><span>open source, free for any livestock office</span></div>
+      </div>
+    </section>
+
+    <!-- 14 Thanks -->
+    <section class="module dark" id="m14-thanks">
+      <p class="eyebrow">Thank you</p>
+      <h2>Thanks for <em>scrolling</em> through the journey.</h2>
+      <p class="lead">
+        IB Ternak started as my undergraduate thesis at IPB University and grew into an open-source
+        project that anyone can install, study, and improve.
+      </p>
+      <div class="g3 mt-l grid">
+        <div>
+          <p class="muted small">Designed &amp; developed by</p>
+          <h3>Muhammad Khalil Adha</h3>
+        </div>
+        <div>
+          <p class="muted small">Thesis</p>
+          <h3>Computer Science, IPB University · 2025</h3>
+        </div>
+        <div>
+          <p class="muted small">Source code</p>
+          <h3>github.com/khaliladha11/ib-admin-system</h3>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
