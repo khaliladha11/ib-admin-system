@@ -50,6 +50,8 @@ inseminator, dan admin kelompok/dinas.
   6.2 Laporan selesai (S/C, CR IB pertama, tren permintaan, waktu respons; Excel + cetak A4).
   6.3 ekspor iSIKHNAS selesai (halaman `/isikhnas`, pesan SMS, tanda sudah dilaporkan). Semua langkah
   di PROMPTS.md selesai kecuali 5.2 (menunggu pilot).
+- Rilis v1.1.0 disiapkan (versi 1.1.0, CHANGELOG, `docs/rilis/v1.1.0.md`); tag `v1.1.0` dan GitHub
+  Release dibuat manual oleh pemilik repo.
 - Sesudah 6.3: fitur **Wilayah** selesai (kelola kelompok/desa di instalasi tanpa data contoh, pesan
   validasi ramah, tombol Tambah sapi, e2e `fresh-install.spec.ts` + job CI "E2E instalasi baru").
 
