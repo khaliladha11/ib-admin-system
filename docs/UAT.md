@@ -13,7 +13,8 @@ Bahan pendukung:
   [`docs/panduan/inseminator.html`](panduan/inseminator.html) (cara cetak di
   [`docs/panduan/README.md`](panduan/README.md)).
 - Pemasangan server pos: [`docs/INSTALL.md`](INSTALL.md), bagian "Server latihan (mode demo)".
-- Uji di HP sungguhan (kamera, HTTPS): [`docs/UJI-HP.md`](UJI-HP.md).
+- Uji di HP sungguhan (kamera, HTTPS): [`docs/UJI-HP.md`](UJI-HP.md). Hasilnya dicatat di issue
+  [#26](https://github.com/khaliladha11/ib-admin-system/issues/26) (kamera, PWA) dan [#29](https://github.com/khaliladha11/ib-admin-system/issues/29) (sertifikat).
 
 ## 1. Persiapan (H-3 sampai H-1)
 

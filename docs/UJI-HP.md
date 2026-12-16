@@ -99,7 +99,8 @@ offline. Pemasangan penuh akan diuji di server dengan HTTPS sungguhan (langkah 4
 
 ## 5. Yang perlu dicoba di HP sungguhan
 
-Kamera tidak bisa diuji dengan benar di laptop. Coba hal berikut di HP:
+Kamera tidak bisa diuji dengan benar di laptop. Coba hal berikut di HP, lalu laporkan hasilnya (merek dan
+tipe HP, versi Android, berhasil/gagal per baris) di issue [#26](https://github.com/khaliladha11/ib-admin-system/issues/26):
 
 | Hal | Yang diharapkan |
 | --- | --- |

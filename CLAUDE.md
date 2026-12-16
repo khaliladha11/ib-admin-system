@@ -20,44 +20,36 @@ inseminator, dan admin kelompok/dinas.
   aturan bisnis, daftar masalah S*/B*/I*). Rujuk ID masalahnya saat relevan.
 
 ## Status saat ini
-- Fase 0 selesai (tag `v3.1-legacy` masih perlu dibuat manual di GitHub).
-- Fase 1 selesai: 1.1 monorepo, 1.2 model data, 1.3 mesin status reproduksi, 1.4 API
-  (login, peran, CRUD, event, permintaan layanan, pengingat, OpenAPI di `/api/docs`).
-  Tag `v0.1.0` (commit merge Fase 1) masih perlu dibuat manual di GitHub.
-- Fase 2: 2.0 lapisan data lokal selesai (Dexie + outbox + hook + sinkron sederhana).
-  2.1 sistem desain selesai (`docs/DESIGN.md`, review di `/dev/komponen`).
-  2.2 layar HP selesai (masuk + PIN, Hari ini, Ternak, profil, catat event, Tugas).
-  2.3 dashboard admin selesai (Ringkasan, Permintaan + verifikasi/tolak/ganti petugas + log,
-  Tindak lanjut + WhatsApp, Peternak, Pengguna). 2.4 review UI selesai (tema "padang pagi",
-  10 temuan teratas diperbaiki, `docs/REVIEW-2.4.md`). Fase 2 selesai; tag `v0.2.0` masih perlu
-  dibuat manual di GitHub.
-- Fase 3: 3.1 kode QR & cetak label selesai (daftar kode `qr_codes`, label A4 24/40, label
-  kosong, riwayat tag pasang/ganti/cabut di profil). 3.2 pemindai QR selesai (Scan dengan
-  BarcodeDetector/ZXing, offline, scan beruntun, daftar sapi baru dari kode). Uji di HP sungguhan
-  belum dilakukan (panduan `docs/UJI-HP.md`). Fase 3 selesai setelah uji itu; tag `v0.3.0` manual.
-- Fase 4: 4.1 PWA selesai (nama **IB Ternak**, manifest + ikon, service worker precache semua
-  aset, "Perbarui sekarang", bundel awal 735 KB / 228 KB gzip, `docs/BUNDLE.md`).
-  4.2 sinkron tahan konflik selesai (`docs/SYNC.md`: push/pull berbatch, konflik profil per kolom,
-  event "perlu dicek", halaman Data belum terkirim, tes dua HP). 4.3 mode pos selesai (Docker +
-  Caddy HTTPS lokal, skrip instal, halaman Pos IB, cadangan harian, ekspor/impor, `docs/INSTALL.md`);
-  image Docker, Caddy, dan skrip instal BELUM diuji di perangkat sungguhan (sandbox tidak bisa).
-  Fase 4 selesai setelah uji itu; tag `v0.4.0` manual.
-- Fase 5: 5.1 persiapan UAT selesai (`docs/UAT.md`, panduan cetak `docs/panduan/`, mode demo
-  `DEMO_MODE=1` + reset, form masukan, catatan pemakaian lokal). 5.2 dilewati dulu (belum ada pilot).
-- Fase 6: 6.1 rilis v1.0.0 selesai di repo (lisensi AGPL-3.0, README, CONTRIBUTING, CODE_OF_CONDUCT,
-  SECURITY, template issue/PR, CHANGELOG, versi 1.0.0, catatan rilis `docs/rilis/v1.0.0.md`, header
-  keamanan, batas percobaan masuk). Tag `v1.0.0` dan GitHub Release dibuat manual oleh pemilik repo.
-  6.2 Laporan selesai (S/C, CR IB pertama, tren permintaan, waktu respons; Excel + cetak A4).
-  6.3 ekspor iSIKHNAS selesai (halaman `/isikhnas`, pesan SMS, tanda sudah dilaporkan). Semua langkah
-  di PROMPTS.md selesai kecuali 5.2 (menunggu pilot).
-- Sesudah v1.1.0: **Ganti password** sendiri selesai (Lainnya → Ganti password, semua peran).
-- Rilis v1.1.0 disiapkan (versi 1.1.0, CHANGELOG, `docs/rilis/v1.1.0.md`); tag `v1.1.0` dan GitHub
-  Release dibuat manual oleh pemilik repo.
-- Dokumentasi v1.1.0: `docs/INSTALL.md` bagian 6 "Hari pertama setelah memasang" (screenshot
-  `hari-pertama-*.png` dari `fresh-install.spec.ts`), panduan cetak admin `docs/panduan/admin.*`
-  (dua halaman), `corepack enable` di README/CONTRIBUTING, `UPDATE_DOCS=1` untuk screenshot.
-- Sesudah 6.3: fitur **Wilayah** selesai (kelola kelompok/desa di instalasi tanpa data contoh, pesan
-  validasi ramah, tombol Tambah sapi, e2e `fresh-install.spec.ts` + job CI "E2E instalasi baru").
+Versi kode: **1.1.0** (`main`). Semua langkah di `docs/PROMPTS.md` selesai kecuali 5.2 (menunggu pilot).
+
+- Fase 0–1: arsip skripsi (`legacy/`), monorepo, model data, mesin status reproduksi, API + OpenAPI.
+- Fase 2: data lokal (Dexie + outbox), sistem desain (`docs/DESIGN.md`), layar HP, dashboard admin,
+  review UI (`docs/REVIEW-2.4.md`).
+- Fase 3: kode QR + cetak label A4 24/40, riwayat tag, pemindai Scan (BarcodeDetector/ZXing, offline).
+- Fase 4: PWA **IB Ternak** (`docs/BUNDLE.md`), sinkron tahan konflik (`docs/SYNC.md`), mode pos
+  (Docker + Caddy HTTPS lokal, skrip instal, Pos IB, cadangan, ekspor/impor, `docs/INSTALL.md`).
+- Fase 5: 5.1 persiapan UAT (`docs/UAT.md`, panduan cetak, mode demo, masukan, catatan pemakaian).
+  5.2 dilewati dulu (belum ada pilot).
+- Fase 6: v1.0.0 open-source (AGPL-3.0, README, CONTRIBUTING, SECURITY, template, header keamanan,
+  batas percobaan masuk), Laporan (6.2), ekspor iSIKHNAS (6.3).
+- v1.1.0: **Wilayah** (kelompok/desa di instalasi tanpa data contoh, pesan validasi ramah, Tambah
+  sapi, e2e `fresh-install.spec.ts` + job CI), unduh sertifikat pos lewat http (`scripts/test-caddy.sh`
+  + job CI), **Ganti password** sendiri, `docs/INSTALL.md` bagian 6 "Hari pertama setelah memasang",
+  panduan cetak admin (`docs/panduan/admin.*`), `corepack enable`, `UPDATE_DOCS=1` untuk screenshot.
+
+**Tag dan Release** (dibuat manual oleh pemilik repo; push tag dan edit Release ditolak di sesi cloud):
+tag `v3.1-legacy`, `v0.1.0`–`v0.4.0`, `v1.0.0` sudah ada. Belum ada: `v0.5.0` (commit `6503a12`) dan
+`v1.1.0`. Teks deskripsi tiap Release ada di `docs/rilis/` (daftar dan commit di `docs/rilis/README.md`).
+
+**Belum diuji di perangkat sungguhan** (sandbox tidak bisa). Setiap hasil uji dilaporkan di issue-nya:
+- kamera Scan, label hasil cetak, dan PWA offline di HP: [#26](https://github.com/khaliladha11/ib-admin-system/issues/26) (`docs/UJI-HP.md`);
+- pemasangan pos di Linux dan Raspberry Pi (Docker, skrip instal, `pos.sh`): [#27](https://github.com/khaliladha11/ib-admin-system/issues/27);
+- pemasangan pos di Windows: [#28](https://github.com/khaliladha11/ib-admin-system/issues/28);
+- pemasangan sertifikat pos di HP Android berbagai merek: [#29](https://github.com/khaliladha11/ib-admin-system/issues/29).
+
+**Issue untuk kontributor baru** (`good first issue`): form EXIT [#16](https://github.com/khaliladha11/ib-admin-system/issues/16), form HEALTH
+[#17](https://github.com/khaliladha11/ib-admin-system/issues/17), tombol koreksi catatan [#18](https://github.com/khaliladha11/ib-admin-system/issues/18), format tanggal Indonesia [#19](https://github.com/khaliladha11/ib-admin-system/issues/19),
+istilah bahasa daerah [#20](https://github.com/khaliladha11/ib-admin-system/issues/20).
 
 ## Prinsip
 1. Offline-first: semua pencatatan harus bisa tanpa internet; sinkron menyusul.
