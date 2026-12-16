@@ -96,9 +96,10 @@ export default defineConfig({
 function seededServers(): WebServer[] {
   return [
     {
-      // Database khusus e2e, diisi ulang setiap kali agar hasilnya sama.
+      // Database khusus e2e, diisi ulang setiap kali agar hasilnya sama. Folder cadangan juga
+      // dikosongkan: bila sudah berisi BACKUP_KEEP file, cadangan baru tidak menambah jumlahnya.
       command:
-        'pnpm exec tsx src/db/migrate.ts && pnpm exec tsx src/db/seed.ts --reset && pnpm exec tsx src/index.ts',
+        "node -e \"require('fs').rmSync('data/e2e-backups',{recursive:true,force:true})\" && pnpm exec tsx src/db/migrate.ts && pnpm exec tsx src/db/seed.ts --reset && pnpm exec tsx src/index.ts",
       cwd: '../server',
       env: {
         DATABASE_URL: 'data/e2e.sqlite',
