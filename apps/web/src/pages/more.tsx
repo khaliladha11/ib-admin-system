@@ -6,6 +6,7 @@ import {
   MessageSquareText,
   KeyRound,
   MessageSquareHeart,
+  LockKeyhole,
   LogOut,
   MapPin,
   RefreshCw,
@@ -55,6 +56,12 @@ export function MorePage() {
             <span className="block text-muted-foreground">{ROLE_LABEL[session.user.role]}</span>
           </span>
         </p>
+        <Button asChild variant="outline" className="justify-start self-start">
+          <Link to="/ganti-password">
+            <LockKeyhole aria-hidden="true" />
+            Ganti password
+          </Link>
+        </Button>
       </Panel>
 
       <Panel title="Pengiriman data">

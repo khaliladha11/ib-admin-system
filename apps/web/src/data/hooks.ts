@@ -228,6 +228,15 @@ export function useAnimalPhotoUrl(animalId: string): string | null | undefined {
 }
 
 /** Apakah PIN pembuka aplikasi terpasang di perangkat ini. */
+/** Alasan harus masuk lagi (mis. password diganti di HP lain), atau null. */
+export function useSignInReason() {
+  const { db } = useDataLayer();
+  return useLiveQuery(async () => {
+    const sync = await db.getMeta('sync');
+    return sync?.needsLogin ? sync.lastError : null;
+  }, [db]);
+}
+
 export function useHasPin() {
   const { db } = useDataLayer();
   return useLiveQuery(async () => (await db.getMeta('pin')) !== undefined, [db]);

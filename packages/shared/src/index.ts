@@ -1,3 +1,4 @@
+export * from './auth';
 export * from './analytics';
 export * from './domain';
 export * from './enums';

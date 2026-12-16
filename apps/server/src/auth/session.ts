@@ -1,13 +1,13 @@
 import { createHash, randomBytes } from 'node:crypto';
 
-import type { User } from '@ib/shared';
-import { and, eq, gt, isNull } from 'drizzle-orm';
+import { SESSION_REVOKED_REASON, type User } from '@ib/shared';
+import { and, eq, gt, isNotNull, isNull, ne } from 'drizzle-orm';
 import type { Context, MiddlewareHandler } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 
 import type { Db } from '../db/client';
 import { sessions, users } from '../db/schema';
-import { unauthenticated } from '../http/errors';
+import { ApiError, unauthenticated } from '../http/errors';
 import type { AppEnv } from '../http/env';
 
 export const SESSION_COOKIE = 'ib_session';
@@ -31,6 +31,8 @@ export function toAuthUser(row: typeof users.$inferSelect): AuthUser {
     isActive: row.isActive,
   };
 }
+
+type DbTx = Parameters<Parameters<Db['transaction']>[0]>[0];
 
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
 
@@ -96,9 +98,54 @@ export const loadSessionUser: MiddlewareHandler<AppEnv> = async (c, next) => {
   await next();
 };
 
+/** Id sesi (hash token) dari cookie permintaan ini, atau null. */
+export function currentSessionId(c: Context<AppEnv>): string | null {
+  const token = getCookie(c, SESSION_COOKIE);
+  return token ? hashToken(token) : null;
+}
+
+/**
+ * Akhiri semua sesi pengguna kecuali `exceptId`. Baris diberi deletedAt (bukan dihapus) agar
+ * perangkat yang memakainya mendapat 401 dengan alasan `password_changed` dan meminta masuk lagi.
+ */
+export function revokeSessions(
+  db: Db | DbTx,
+  userId: string,
+  time: number,
+  exceptId: string | null,
+) {
+  return db
+    .update(sessions)
+    .set({ deletedAt: time, updatedAt: time })
+    .where(
+      and(
+        eq(sessions.userId, userId),
+        isNull(sessions.deletedAt),
+        exceptId ? ne(sessions.id, exceptId) : undefined,
+      ),
+    )
+    .run().changes;
+}
+
 /** Ambil pengguna yang sedang masuk, atau lempar 401. */
 export function requireUser(c: Context<AppEnv>): AuthUser {
   const user = c.var.user;
-  if (!user) throw unauthenticated();
-  return user;
+  if (user) return user;
+  const id = currentSessionId(c);
+  const revoked =
+    id !== null &&
+    c.var.db
+      .select({ id: sessions.id })
+      .from(sessions)
+      .where(and(eq(sessions.id, id), isNotNull(sessions.deletedAt)))
+      .get();
+  if (revoked) {
+    throw new ApiError(
+      401,
+      'UNAUTHENTICATED',
+      'Password akun ini sudah diganti. Masuk lagi dengan password baru.',
+      { reason: SESSION_REVOKED_REASON },
+    );
+  }
+  throw unauthenticated();
 }

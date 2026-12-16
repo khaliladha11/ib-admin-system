@@ -29,6 +29,7 @@ export {
   useQrLabels,
   useEventDefaults,
   useHasPin,
+  useSignInReason,
   useServiceRequestViews,
   useDataLayer,
   useFarmers,
@@ -95,7 +96,7 @@ export {
   type CreateUserInput,
   type UpdateUserInput,
 } from './users-api';
-export { clearLocalData, signIn, signOut } from './sync/auth';
+export { changePassword, clearLocalData, endLocalSession, signIn, signOut } from './sync/auth';
 export {
   appUrlOf,
   backupNow,
