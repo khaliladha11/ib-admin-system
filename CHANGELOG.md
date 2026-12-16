@@ -6,6 +6,11 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 
 ## [Belum dirilis]
 
+## [1.1.0] - 2026-12-16
+
+Wilayah untuk instalasi sungguhan, ganti password sendiri, panduan hari pertama dan panduan admin,
+serta perbaikan unduh sertifikat pos.
+
 ### Ditambahkan
 
 - **Lainnya → Ganti password** untuk semua peran: password lama, password baru (minimal 8
@@ -16,18 +21,6 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
     Data yang belum terkirim di HP itu tetap ada dan terkirim setelah masuk.
   - Hanya saat online; tanpa sambungan ke server tampil pesan yang jelas.
 - Halaman pengguna admin untuk akun sendiri menunjuk ke menu Ganti password.
-
-### Diubah
-
-- Atur ulang password oleh admin juga mengakhiri sesi dengan alasan yang sama, sehingga PIN di HP
-  pengguna itu tidak berlaku lagi.
-
-## [1.1.0] - 2026-12-16
-
-Wilayah untuk instalasi sungguhan dan perbaikan unduh sertifikat pos.
-
-### Ditambahkan
-
 - Halaman **Wilayah** (menu samping di PC, Lainnya di HP):
   - admin dinas menambah, mengubah nama/kode, dan menghapus kelompok dan desa;
   - admin kelompok mengelola desa di kelompoknya sendiri;
@@ -39,7 +32,21 @@ Wilayah untuk instalasi sungguhan dan perbaikan unduh sertifikat pos.
 - Instalasi pos: pertanyaan nama kelompok dan desa pertama di `scripts/install.sh`
   (`FIRST_GROUP_NAME`, `FIRST_VILLAGE_NAME`).
 - Tes e2e "instalasi baru tanpa data contoh" (job CI "E2E instalasi baru"): dari server kosong
-  sampai IB tercatat.
+  sampai IB tercatat. Admin mengganti password awal lebih dulu.
+- `docs/INSTALL.md` bagian **Hari pertama setelah memasang**: ganti password admin → Wilayah → akun
+  petugas dan admin kelompok → peternak dan akunnya → sapi dan label QR → pasang di HP → permintaan
+  IB pertama sampai tercatat, dengan screenshot dari tes e2e instalasi baru.
+- Panduan cetak **admin** (`docs/panduan/admin.html` + PDF dua halaman A4): verifikasi dan
+  penugasan, ganti petugas, tindak lanjut + WhatsApp, laporan, Lapor iSIKHNAS, dan cadangan.
+- README dan CONTRIBUTING: memasang pnpm lewat `corepack enable`, tautan ke Hari pertama.
+
+### Diubah
+
+- Atur ulang password oleh admin juga mengakhiri sesi dengan alasan yang sama, sehingga PIN di HP
+  pengguna itu tidak berlaku lagi.
+- `pnpm e2e` tidak lagi menimpa `docs/screenshots/` dan `docs/panduan/`; hasilnya disimpan di
+  `apps/web/test-results/docs/`. Memperbarui dokumentasi: `UPDATE_DOCS=1 pnpm e2e` (lihat
+  CONTRIBUTING).
 
 ### Diperbaiki
 
@@ -51,6 +58,8 @@ Wilayah untuk instalasi sungguhan dan perbaikan unduh sertifikat pos.
   mengunduh sertifikat root lewat http. Pengalihan otomatis Caddy dimatikan
   (`auto_https disable_redirects`); alamat http lain tetap dialihkan ke https (301).
 - Tes otomatis konfigurasi Caddy (`scripts/test-caddy.sh`, job CI "Konfigurasi Caddy pos").
+- Panduan cetak peternak terpotong ±5 mm di bagian bawah saat dicetak. Tes PDF kini juga memeriksa
+  bahwa isi setiap lembar tidak terpotong.
 
 ## [1.0.0] - 2026-11-27
 

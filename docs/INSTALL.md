@@ -15,11 +15,12 @@ Internet hanya dibutuhkan **sekali** saat memasang (mengunduh aplikasi) dan saat
 3. [Pasang di Windows](#3-pasang-di-windows)
 4. [Memasang sertifikat di HP Android](#4-memasang-sertifikat-di-hp-android)
 5. [Membuka aplikasi dari HP](#5-membuka-aplikasi-dari-hp)
-6. [Cadangan dan pemulihan](#6-cadangan-dan-pemulihan)
-7. [Ekspor dan impor data](#7-ekspor-dan-impor-data)
-8. [Perawatan sehari-hari](#8-perawatan-sehari-hari)
-9. [Masalah umum](#9-masalah-umum)
-10. [Server latihan (mode demo)](#10-server-latihan-mode-demo)
+6. [Hari pertama setelah memasang](#6-hari-pertama-setelah-memasang)
+7. [Cadangan dan pemulihan](#7-cadangan-dan-pemulihan)
+8. [Ekspor dan impor data](#8-ekspor-dan-impor-data)
+9. [Perawatan sehari-hari](#9-perawatan-sehari-hari)
+10. [Masalah umum](#10-masalah-umum)
+11. [Server latihan (mode demo)](#11-server-latihan-mode-demo)
 
 ---
 
@@ -51,12 +52,12 @@ Tips:
    - **Nama wilayah/pos**: misalnya `Pos IB Kecamatan Sukamaju`.
    - **Email akun admin**: misalnya `admin@pos-ib.lokal` (tidak perlu email sungguhan).
    - **Nama kelompok (KTT) pertama** dan **nama desa pertama**: boleh dikosongkan. Kelompok dan
-     desa lain dibuat nanti di menu **Wilayah** (lihat [bagian 5](#5-membuka-aplikasi-dari-hp)).
+     desa lain dibuat nanti di menu **Wilayah** (lihat [Hari pertama](#6-hari-pertama-setelah-memasang)).
 4. Tunggu. Pertama kali bisa **5–20 menit**, dan lebih lama di Raspberry Pi. Jangan matikan komputer.
 5. Setelah selesai, layar menampilkan:
    - alamat aplikasi, misalnya `https://192.168.1.10`;
    - alamat sertifikat, misalnya `http://192.168.1.10/sertifikat`;
-   - letak **password admin awal**, yaitu file `~/ib-ternak/.env` di baris `ADMIN_PASSWORD`. Catat password itu, lalu setelah masuk ganti di **Lainnya → Ganti password** (lihat [bagian 5](#5-membuka-aplikasi-dari-hp)).
+   - letak **password admin awal**, yaitu file `~/ib-ternak/.env` di baris `ADMIN_PASSWORD`. Catat password itu, lalu setelah masuk ganti di **Lainnya → Ganti password** (lihat [Hari pertama](#6-hari-pertama-setelah-memasang)).
 
 Ingin mencoba dengan data contoh fiktif dulu? Jalankan dengan `IB_DEMO=1`:
 
@@ -153,21 +154,82 @@ Salin sertifikat dari komputer pos ke HP (kabel USB, Bluetooth, atau kirim lewat
 
 1. Di komputer pos atau HP admin, buka **Pos IB** dari menu admin. Halaman ini menampilkan **alamat** dan **kode QR**.
 2. Di HP, pindai QR itu dengan kamera, atau ketik alamatnya di Chrome, misalnya `https://192.168.1.10`.
-3. Admin dinas masuk dengan password awal, lalu langsung menggantinya: **Lainnya → Ganti password**
-   (isi password lama, password baru minimal 8 karakter, dan ulangi). Fitur ini butuh sambungan ke
-   server pos. Setelah diganti, HP atau komputer lain yang masuk dengan akun itu harus masuk lagi,
-   dan PIN di perangkat itu tidak berlaku lagi.
-4. Langkah pertama admin dinas setelah instal: buka menu **Wilayah** (di HP: **Lainnya → Wilayah**),
-   lalu buat **kelompok** (KTT) dan **desa** di bawahnya. Tanpa desa, peternak belum bisa
-   ditambahkan; tanpa kelompok, akun petugas dan admin kelompok belum bisa dibuat.
-5. Setelah itu tambah peternak di menu **Peternak**, dan buat akun petugas serta peternak di menu
-   **Pengguna**. Admin kelompok bisa menambah desa di kelompoknya sendiri.
-6. Masuk dengan akun masing-masing. Minta setiap pengguna mengganti password awal dari admin di
-   **Lainnya → Ganti password**.
-7. Pasang ke layar utama: di Chrome, ketuk menu **⋮**, lalu **Instal aplikasi** atau **Tambahkan ke layar utama**. Ikon sapi hijau **IB Ternak** akan muncul.
-8. Sejak itu aplikasi tetap bisa dibuka dan dipakai **tanpa sinyal**. Catatan terkirim ke server pos begitu HP kembali tersambung ke Wi-Fi pos.
+3. Masuk. Untuk admin dinas yang baru memasang, ikuti urutan di
+   [Hari pertama setelah memasang](#6-hari-pertama-setelah-memasang).
+4. Pasang ke layar utama: di Chrome, ketuk menu **⋮**, lalu **Instal aplikasi** atau **Tambahkan ke layar utama**. Ikon sapi hijau **IB Ternak** akan muncul.
+5. Sejak itu aplikasi tetap bisa dibuka dan dipakai **tanpa sinyal**. Catatan terkirim ke server pos begitu HP kembali tersambung ke Wi-Fi pos.
 
-## 6. Cadangan dan pemulihan
+## 6. Hari pertama setelah memasang
+
+Urutan ini membawa pos baru dari kosong sampai IB pertama tercatat. Gambar di bawah diambil dari tes
+otomatis "instalasi baru tanpa data contoh" (`apps/web/e2e/fresh-install.spec.ts`), yang menjalankan
+urutan yang sama setiap kali kode berubah. Nama dan nomor di gambar fiktif.
+
+**1. Masuk sebagai admin dan ganti password.** Buka alamat pos di komputer atau HP admin, masuk dengan
+`ADMIN_EMAIL` dan `ADMIN_PASSWORD` dari file `.env`. Lalu **Lainnya → Ganti password**: isi password
+lama, password baru (minimal 8 karakter), dan ulangi. Butuh sambungan ke server pos. Perangkat lain
+yang masuk dengan akun itu dikeluarkan dan PIN-nya tidak berlaku lagi.
+
+![Ganti password](screenshots/hari-pertama-01-ganti-password.png)
+
+**2. Wilayah: kelompok, lalu desa.** Menu **Wilayah** (di HP: **Lainnya → Wilayah**). Tekan
+**Tambah kelompok** (KTT), lalu **Tambah desa** di kelompok itu. Tanpa desa, peternak belum bisa
+ditambahkan; tanpa kelompok, akun petugas dan admin kelompok belum bisa dibuat. Bila saat memasang
+Anda mengisi nama kelompok dan desa pertama, keduanya sudah ada.
+
+![Wilayah berisi satu kelompok dan satu desa](screenshots/hari-pertama-02-wilayah.png)
+
+**3. Akun petugas dan admin kelompok.** Menu **Pengguna → Tambah pengguna**. Pilih peran
+(**Petugas IB** atau **Admin kelompok**), wilayah kerja (kelompoknya), nomor HP, dan password awal.
+Beri tahu password awal itu langsung ke orangnya, bukan lewat grup.
+
+![Tambah akun petugas](screenshots/hari-pertama-03-akun-petugas.png)
+
+**4. Peternak dan akunnya.** Menu **Peternak → Tambah peternak**: nama, desa, nomor HP. Peternak
+yang memakai aplikasi sendiri dibuatkan akun: buka peternaknya → **Buat akun aplikasi** → password
+awal. Peternak tanpa HP cukup dicatat datanya; petugas yang mencatat untuknya.
+
+![Tambah peternak](screenshots/hari-pertama-04-peternak.png)
+
+![Buat akun aplikasi peternak](screenshots/hari-pertama-05-akun-peternak.png)
+
+**5. Daftarkan sapi dan cetak label QR.** Peternak atau petugas: menu **Ternak → Tambah sapi**
+(atau **Scan** label kosong). Lalu **Lainnya → Cetak label QR**: pilih sapi, kertas stiker A4 24 atau
+40 label, dan cetak. Tempel label di kalung atau kandang; sejak itu sapi dibuka cukup dengan Scan.
+Label kosong bisa dicetak lebih dulu untuk sapi yang belum didaftarkan.
+
+<img src="screenshots/hari-pertama-06-tambah-sapi.png" alt="Daftarkan sapi di HP peternak" width="320">
+
+![Cetak label QR](screenshots/hari-pertama-07-label-qr.png)
+
+**6. Pasang aplikasi di HP petugas dan peternak.** Admin dinas membuka **Pos IB**: ada alamat dan
+kode QR. Di setiap HP: pasang sertifikat sekali ([bagian 4](#4-memasang-sertifikat-di-hp-android)),
+pindai QR atau ketik alamatnya di Chrome, masuk, lalu **⋮ → Instal aplikasi**
+([bagian 5](#5-membuka-aplikasi-dari-hp)). Minta setiap orang mengganti password awalnya di
+**Lainnya → Ganti password** selagi masih di Wi-Fi pos.
+
+![Pos IB: alamat dan QR untuk HP](screenshots/hari-pertama-08-pasang-di-hp.png)
+
+**7. Permintaan IB pertama sampai tercatat.**
+
+1. Peternak: **Tugas → Minta petugas IB atau PKB**, pilih sapi, **Ajukan IB**.
+2. Admin: **Permintaan** → buka permintaan → pilih petugas → **Verifikasi dan tugaskan**.
+3. Petugas: **Tugas → Terima tugas** → **Catat hasil IB**, isi kode straw, ID pejantan, batch →
+   **Simpan IB**. Bisa tanpa sinyal; catatan terkirim saat HP kembali di Wi-Fi pos.
+4. Admin melihat permintaan **Selesai**, dan status sapi menjadi menunggu PKB.
+
+<img src="screenshots/hari-pertama-09-minta-ib.png" alt="Peternak meminta IB" width="320">
+
+![Admin memverifikasi dan menugaskan](screenshots/hari-pertama-10-tugaskan.png)
+
+<img src="screenshots/hari-pertama-11-catat-ib.png" alt="Petugas mencatat IB" width="320">
+
+![Permintaan selesai](screenshots/hari-pertama-12-selesai.png)
+
+Setelah ini, cetak panduan satu halaman untuk peternak dan inseminator, serta panduan admin, dari
+[`docs/panduan/`](panduan/README.md).
+
+## 7. Cadangan dan pemulihan
 
 - Server membuat **cadangan otomatis setiap hari** di folder `backups/`, misalnya `~/ib-ternak/backups` atau `C:\ib-ternak\backups`. **14 cadangan terakhir** disimpan, yang lebih lama dihapus.
 - Admin dinas bisa menekan **Cadangkan sekarang** di halaman **Pos IB**.
@@ -189,7 +251,7 @@ Saat memulihkan:
 
 Waktu pada nama file cadangan memakai **UTC** (WIB dikurangi 7 jam). Waktu yang tampil di halaman Pos IB sudah dalam waktu setempat.
 
-## 7. Ekspor dan impor data
+## 8. Ekspor dan impor data
 
 Di halaman **Pos IB** (hanya admin dinas):
 
@@ -203,7 +265,7 @@ Pindah ke komputer baru:
 2. Unduh JSON lengkap dari server lama.
 3. Impor file itu di server baru.
 
-## 8. Perawatan sehari-hari
+## 9. Perawatan sehari-hari
 
 Perintah di Linux/Raspberry Pi (dari folder `~/ib-ternak`):
 
@@ -218,7 +280,7 @@ Perintah di Linux/Raspberry Pi (dari folder `~/ib-ternak`):
 
 Server menyala otomatis setiap komputer dinyalakan.
 
-## 9. Masalah umum
+## 10. Masalah umum
 
 | Masalah | Penyebab dan solusi |
 | --- | --- |
@@ -240,7 +302,7 @@ Server menyala otomatis setiap komputer dinyalakan.
 - Database SQLite berada di volume Docker `ib-data`; cadangan di `./backups`.
 - Lihat juga `docker-compose.yml`, `deploy/Caddyfile`, `scripts/install.sh`, dan `scripts/pos.sh`.
 
-## 10. Server latihan (mode demo)
+## 11. Server latihan (mode demo)
 
 Untuk pelatihan dan uji coba lapangan (skenario di [`docs/UAT.md`](UAT.md)), pakai server
 **terpisah** dari server sungguhan, berisi data contoh fiktif yang bisa dikembalikan seperti semula.

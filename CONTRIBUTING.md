@@ -14,7 +14,12 @@ terjemahan istilah peternakan, tes, dokumentasi, maupun fitur.
 
 ## Menyiapkan lingkungan
 
-Node.js 22 (`.nvmrc`) dan pnpm 10.
+Node.js 22 (`.nvmrc`) dan pnpm 10. Cara termudah memasang pnpm adalah Corepack (bawaan Node.js),
+yang otomatis memakai versi di `packageManager` (`package.json`):
+
+```bash
+corepack enable
+```
 
 ```bash
 pnpm install
@@ -28,7 +33,9 @@ pnpm db:migrate && pnpm db:seed
 pnpm dev
 ```
 
-Akun contoh ada di [`README.md`](README.md#mencoba). Semua data contoh fiktif.
+Akun contoh ada di [`README.md`](README.md#mencoba). Semua data contoh fiktif. Untuk melihat aplikasi
+seperti pos sungguhan (tanpa data contoh), ikuti
+[Hari pertama setelah memasang](docs/INSTALL.md#6-hari-pertama-setelah-memasang).
 
 ## Aturan singkat
 
@@ -55,8 +62,28 @@ pnpm typecheck && pnpm lint && pnpm test
 ```
 
 Bila mengubah layar, jalankan juga `pnpm e2e` (Playwright, butuh Chromium:
-`pnpm --filter @ib/web exec playwright install chromium`). Tes ini menyimpan ulang screenshot di
-`docs/screenshots/`; ikutkan hanya screenshot yang memang berubah karena perubahan Anda.
+`pnpm --filter @ib/web exec playwright install chromium`).
+
+### Screenshot dan panduan cetak
+
+`pnpm e2e` mengambil screenshot setiap layar, tetapi **tidak** menimpa berkas di `docs/`. Hasilnya
+disimpan di `apps/web/test-results/docs/` (diabaikan git), sehingga menjalankan tes tidak membuat
+perubahan yang ikut ter-commit.
+
+Bila perubahan Anda memang mengubah tampilan di dokumentasi, perbarui dengan `UPDATE_DOCS=1`:
+
+```bash
+UPDATE_DOCS=1 pnpm e2e
+```
+
+Itu menulis ulang `docs/screenshots/*.png`, gambar `docs/panduan/img/*.jpg`, dan PDF panduan
+(`docs/panduan/*.pdf`). Ikutkan dalam commit hanya berkas yang berubah karena perubahan Anda
+(`git status`), bukan yang berbeda karena tanggal atau data contoh. Memperbarui sebagian saja,
+misalnya panduan cetak:
+
+```bash
+UPDATE_DOCS=1 pnpm --filter @ib/web exec playwright test e2e/guide.spec.ts --project hp
+```
 
 - Commit memakai [Conventional Commits](https://www.conventionalcommits.org/id/v1.0.0/):
   `feat:`, `fix:`, `docs:`, `test:`, `chore:`.

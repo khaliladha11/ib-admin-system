@@ -6,8 +6,8 @@ import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 import { checkTargets } from './checks';
+import { SHOTS } from './docs-output';
 
-const SHOTS = path.resolve(import.meta.dirname, '../../../docs/screenshots');
 const shot = (page: Page, name: string, fullPage = false) =>
   page.screenshot({ path: path.join(SHOTS, `5.1-${name}.png`), fullPage });
 

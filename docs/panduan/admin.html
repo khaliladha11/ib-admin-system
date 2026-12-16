@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panduan Admin IB Ternak</title>
+    <link rel="stylesheet" href="panduan.css" />
+  </head>
+  <body>
+    <main class="sheet">
+      <header>
+        <div>
+          <h1>IB Ternak untuk Admin</h1>
+          <p>Atur permintaan, kejar laporan terlambat, buat laporan, dan jaga cadangan. Bisa dari HP
+            atau PC.</p>
+        </div>
+        <div class="address">
+          Alamat aplikasi pos:
+          <strong>https://</strong>
+        </div>
+      </header>
+
+      <ol class="steps">
+        <li>
+          <img src="img/a-01-ringkasan.jpg" alt="Layar Ringkasan" />
+          <h2>Lihat Ringkasan</h2>
+          <p>Permintaan baru, IB tercatat, sapi bunting, dan laporan terlambat. Buka setiap pagi.</p>
+        </li>
+        <li>
+          <img src="img/a-02-permintaan.jpg" alt="Daftar permintaan" />
+          <h2>Cek permintaan baru</h2>
+          <p>Menu <b>Permintaan</b> (HP: <b>Layanan</b>), status <b>Menunggu verifikasi</b>. Tekan permintaannya.</p>
+        </li>
+        <li>
+          <img src="img/a-03-verifikasi.jpg" alt="Verifikasi dan tugaskan" />
+          <h2>Verifikasi dan tugaskan</h2>
+          <p>Pilih petugas, tekan <b>Verifikasi dan tugaskan</b>. Tidak layak? <b>Tolak permintaan ini</b> dan tulis alasannya.</p>
+        </li>
+        <li>
+          <img src="img/a-04-ganti-petugas.jpg" alt="Ganti petugas" />
+          <h2>Ganti petugas</h2>
+          <p>Permintaan yang sudah ditugaskan: <b>Petugas pengganti</b> → <b>Ganti petugas</b>. Tercatat di log.</p>
+        </li>
+        <li>
+          <img src="img/a-05-tindak-lanjut.jpg" alt="Daftar tindak lanjut" />
+          <h2>Kejar yang terlambat</h2>
+          <p><b>Tindak lanjut</b> (HP: <b>Terlambat</b>): hasil IB lewat 3 bulan, lahir lewat 9 bulan sejak bunting.</p>
+        </li>
+        <li>
+          <img src="img/a-06-whatsapp.jpg" alt="Tombol WhatsApp" />
+          <h2>Ingatkan lewat WhatsApp</h2>
+          <p><b>WA peternak</b> / <b>WA petugas</b> membuka WhatsApp dengan pesan terisi. Periksa, lalu kirim.</p>
+        </li>
+      </ol>
+
+      <footer>
+        <div>
+          <h3>Admin kelompok</h3>
+          <p>Mengatur desa, peternak, dan petugas di kelompoknya saja.</p>
+        </div>
+        <div>
+          <h3>Admin dinas</h3>
+          <p>Mengatur semua kelompok, akun admin kelompok, dan Pos IB.</p>
+        </div>
+        <div>
+          <h3>Tanpa sinyal?</h3>
+          <p>Verifikasi tersimpan di HP dan terkirim saat ada sinyal.</p>
+        </div>
+      </footer>
+    </main>
+
+    <main class="sheet">
+      <header>
+        <div>
+          <h1>Laporan dan data</h1>
+          <p>Angka untuk rapat dan dinas, laporan ke iSIKHNAS, dan cadangan database pos.</p>
+        </div>
+      </header>
+
+      <ol class="steps short" style="counter-reset: step 6">
+        <li>
+          <img src="img/a-07-laporan.jpg" alt="Halaman Laporan" />
+          <h2>Buat laporan</h2>
+          <p>Menu <b>Laporan</b>. Pilih periode (3, 6, 12 bulan, atau tahun ini). Terlihat S/C,
+            CR IB pertama, tren permintaan, dan waktu respons petugas.</p>
+        </li>
+        <li>
+          <img src="img/a-08-isikhnas.jpg" alt="Lapor iSIKHNAS" />
+          <h2>Lapor iSIKHNAS</h2>
+          <p>Menu <b>Lainnya</b> → <b>Pesan iSIKHNAS</b>. Salin pesan, kirim lewat SMS ke nomor
+            iSIKHNAS wilayah, lalu tekan <b>Tandai sudah dilaporkan</b>.</p>
+        </li>
+        <li>
+          <img src="img/a-09-cadangan.jpg" alt="Cadangan harian di Pos IB" />
+          <h2>Cadangkan data</h2>
+          <p>Admin dinas: menu <b>Pos IB</b> (di HP lewat <b>Lainnya</b>). Cadangan dibuat
+            otomatis setiap hari; tekan <b>Cadangkan sekarang</b> sebelum memperbarui pos.</p>
+        </li>
+      </ol>
+
+      <section class="notes">
+        <div>
+          <h3>Simpan laporan</h3>
+          <p><b>Unduh Excel</b> untuk diolah lagi. <b>Cetak / PDF</b> untuk rekap satu lembar A4
+            yang bisa dibagikan atau dilampirkan.</p>
+        </div>
+        <div>
+          <h3>ID iSIKHNAS kosong?</h3>
+          <p>Pesan belum bisa dibuat. Isi ID hewan langsung di halaman itu; ID pemilik hanya bisa
+            diisi admin di data peternak.</p>
+        </div>
+        <div>
+          <h3>Simpan cadangan di luar pos</h3>
+          <p>Seminggu sekali salin file terbaru dari folder <code>backups/</code> ke flashdisk.
+            Pulihkan dengan <code>./scripts/pos.sh pulihkan &lt;nama-file&gt;</code>.</p>
+        </div>
+      </section>
+
+      <section class="routine">
+        <h3>Kebiasaan admin</h3>
+        <ul>
+          <li><b>Setiap hari:</b> cek Ringkasan, tugaskan permintaan baru, lihat Tindak lanjut.</li>
+          <li><b>Setiap minggu:</b> kirim pengingat WhatsApp, laporkan ke iSIKHNAS, salin
+            cadangan ke flashdisk.</li>
+          <li><b>Setiap bulan:</b> buka Laporan, unduh Excel atau cetak untuk rapat kelompok.</li>
+          <li><b>Pengguna baru:</b> Wilayah → Pengguna / Peternak; beri tahu password awalnya dan
+            minta diganti lewat Lainnya → <b>Ganti password</b>.</li>
+        </ul>
+      </section>
+
+      <footer>
+        <div>
+          <h3>Salah catat?</h3>
+          <p>Catatan tidak ditimpa. Buat catatan baru yang membetulkan, atau tanya admin dinas.</p>
+        </div>
+        <div>
+          <h3>Pos IB mati?</h3>
+          <p>HP tetap bisa mencatat. Nyalakan lagi komputer pos; data terkirim sendiri.</p>
+        </div>
+        <div>
+          <h3>Butuh bantuan</h3>
+          <p>Admin dinas: ______________<br />No. HP: ______________</p>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

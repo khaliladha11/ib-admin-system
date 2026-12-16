@@ -1,19 +1,20 @@
-// Langkah 5.1: gambar untuk panduan cetak (docs/panduan/img/*.jpg) dan PDF A4 satu halaman
-// (docs/panduan/*.pdf). Jalankan ulang setelah tampilan berubah: pnpm e2e -- guide.spec.ts
+// Gambar untuk panduan cetak (img/*.jpg) dan PDF A4 (*.pdf): peternak dan inseminator satu halaman,
+// admin dua halaman. Memperbarui docs/panduan setelah tampilan berubah:
+// UPDATE_DOCS=1 pnpm --filter @ib/web exec playwright test e2e/guide.spec.ts --project hp
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { expect, test, type Page } from '@playwright/test';
 
-const GUIDE = path.resolve(import.meta.dirname, '../../../docs/panduan');
+import { GUIDE_OUT, GUIDE_SRC } from './docs-output';
 
 test.use({ viewport: { width: 360, height: 500 }, permissions: ['camera'] });
 
 async function img(page: Page, name: string) {
   await page.waitForTimeout(400); // animasi masuk selesai
   await page.screenshot({
-    path: path.join(GUIDE, 'img', `${name}.jpg`),
+    path: path.join(GUIDE_OUT, 'img', `${name}.jpg`),
     type: 'jpeg',
     quality: 82,
   });
@@ -90,17 +91,101 @@ test('gambar panduan inseminator', async ({ page }) => {
   await img(page, 'i-06-data-terkirim');
 });
 
-for (const name of ['peternak', 'inseminator']) {
-  test(`PDF panduan ${name}: A4 satu halaman`, async ({ page }) => {
-    await page.goto(pathToFileURL(path.join(GUIDE, `${name}.html`)).href);
+test('gambar panduan admin', async ({ page, playwright, baseURL }) => {
+  // Permintaan baru milik tes ini sendiri, agar tidak bergantung pada tes lain di database yang sama.
+  const farmerApi = await playwright.request.newContext({ baseURL });
+  await farmerApi.post('/api/auth/login', {
+    data: { identifier: '081200000103', password: 'contoh123' },
+  });
+  const animals = (await (await farmerApi.get('/api/animals')).json()) as {
+    items: { id: string; name: string | null; sex: string; status: { kind: string } }[];
+  };
+  const cow = animals.items.find(
+    (a) =>
+      a.sex === 'F' &&
+      a.name !== null &&
+      !['bunting', 'keluar', 'sudah_IB_menunggu_PKB'].includes(a.status.kind),
+  );
+  expect(cow).toBeDefined();
+  const created = await farmerApi.post('/api/service-requests', {
+    data: { animalId: cow?.id, type: 'IB', notes: 'Birahi sejak pagi' },
+  });
+  expect(created.ok()).toBe(true);
+
+  await page.goto('/');
+  await login(page, 'admin.dinas@contoh.test');
+  await heading(page, 'Ringkasan');
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
+  await img(page, 'a-01-ringkasan');
+
+  await page.goto('/permintaan?status=submitted');
+  await heading(page, 'Permintaan');
+  const ours = page.locator('main ul a', { hasText: cow?.name ?? '' }).first();
+  await expect(ours).toBeVisible();
+  await img(page, 'a-02-permintaan');
+
+  await ours.click();
+  await page.getByLabel('Tugaskan ke petugas').selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Verifikasi dan tugaskan' }).scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 120);
+  await img(page, 'a-03-verifikasi');
+
+  await page.getByRole('button', { name: 'Verifikasi dan tugaskan' }).click();
+  await expect(page.getByText(/Diverifikasi dan ditugaskan ke /)).toBeVisible();
+  await page.getByLabel('Petugas pengganti').selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Ganti petugas' }).evaluate((el) => {
+    el.scrollIntoView({ block: 'center' });
+  });
+  await img(page, 'a-04-ganti-petugas');
+
+  await page.goto('/tindak-lanjut');
+  await heading(page, 'Tindak lanjut');
+  await img(page, 'a-05-tindak-lanjut');
+  await page
+    .getByRole('link', { name: /WA (peternak|petugas)/ })
+    .first()
+    .scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 140);
+  await img(page, 'a-06-whatsapp');
+
+  await page.goto('/laporan');
+  await heading(page, 'Laporan');
+  await expect(page.getByText('S/C', { exact: true }).first()).toBeVisible();
+  await img(page, 'a-07-laporan');
+
+  await page.goto('/isikhnas');
+  await heading(page, 'Lapor iSIKHNAS');
+  await img(page, 'a-08-isikhnas');
+
+  await page.goto('/pos');
+  await heading(page, 'Pos IB');
+  await page.getByRole('button', { name: 'Cadangkan sekarang' }).scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 120);
+  await img(page, 'a-09-cadangan');
+});
+
+const GUIDES = { peternak: 1, inseminator: 1, admin: 2 } as const;
+
+for (const [name, sheets] of Object.entries(GUIDES)) {
+  test(`PDF panduan ${name}: A4 ${String(sheets)} halaman`, async ({ page }) => {
+    await page.goto(pathToFileURL(path.join(GUIDE_SRC, `${name}.html`)).href);
     // Semua gambar ada dan termuat.
     const broken = await page.$$eval('img', (list) =>
       list.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src),
     );
     expect(broken).toEqual([]);
-    const file = path.join(GUIDE, `${name}.pdf`);
+    // Isi tiap lembar tidak terpotong saat dicetak.
+    await page.emulateMedia({ media: 'print' });
+    const clipped = await page.$$eval(
+      '.sheet',
+      (list) => list.filter((s) => s.scrollHeight > s.clientHeight + 1).length,
+    );
+    expect(clipped).toBe(0);
+    const file = path.join(GUIDE_OUT, `${name}.pdf`);
     await page.pdf({ path: file, format: 'A4', printBackground: true, preferCSSPageSize: true });
     const pages = readFileSync(file, 'latin1').match(/\/Type\s*\/Page[^s]/g) ?? [];
-    expect(pages).toHaveLength(1);
+    expect(pages).toHaveLength(sheets);
   });
 }
