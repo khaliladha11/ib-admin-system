@@ -7,6 +7,7 @@ import {
   KeyRound,
   MessageSquareHeart,
   LogOut,
+  MapPin,
   RefreshCw,
   SwatchBook,
   ListChecks,
@@ -161,6 +162,12 @@ export function MorePage() {
               <Link to="/pengguna">
                 <UserCog aria-hidden="true" />
                 Pengguna dan petugas
+              </Link>
+            </Button>
+            <Button asChild variant="outline" className="justify-start">
+              <Link to="/wilayah">
+                <MapPin aria-hidden="true" />
+                Wilayah: kelompok dan desa
               </Link>
             </Button>
             <Button asChild variant="outline" className="justify-start">

@@ -15,7 +15,14 @@ import {
   QR_CODE_PATTERN,
   feedbackSchema,
   isikhnasReportSchema,
+  locationCreateSchema,
+  locationDeleteBlocker,
+  locationPatchSchema,
+  locationSchema,
+  locationUsage,
+  manageableLevels,
   qrCodeSchema,
+  validateLocationPlacement,
   serviceRequestSchema,
   uuidv7,
   validateNextEvent,
@@ -25,6 +32,7 @@ import {
   type Feedback,
   type FeedbackTopic,
   type IsikhnasReport,
+  type Location,
   type QrCode,
   type RandomFill,
   type TagRemovalReason,
@@ -46,7 +54,7 @@ import {
   NotSignedInError,
   WarningsNeedConfirmation,
 } from './errors';
-import { covers } from './locations';
+import { childrenMap, covers, descendantsOf } from './locations';
 import { enqueue } from './outbox';
 
 /** Sama dengan server: jam HP boleh sedikit lebih cepat. */
@@ -83,6 +91,8 @@ export const farmerInputSchema = z.object(
     .partial({ phone: true, address: true, isikhnasOwnerId: true }).shape,
 );
 export type FarmerInput = z.input<typeof farmerInputSchema>;
+export type LocationInput = z.input<typeof locationCreateSchema>;
+export type LocationPatch = z.input<typeof locationPatchSchema>;
 export const farmerPatchSchema = farmerInputSchema.partial();
 export type FarmerPatch = z.input<typeof farmerPatchSchema>;
 
@@ -277,6 +287,140 @@ export function createRepo(
           path: `/api/farmers/${id}`,
           body: data,
           table: 'farmers',
+          rowId: id,
+        },
+        time,
+      );
+    });
+    return done(row);
+  }
+
+  // --- Wilayah (kelompok & desa) -------------------------------------------------
+  // Aturan sama dengan server (validateLocationPlacement, manageableLevels); server tetap penentu.
+
+  /** Lokasi dalam wilayah pengguna yang boleh ia kelola. */
+  async function manageable(session: Session, location: Location) {
+    const all = await db.locations.toArray();
+    const inScope =
+      session.user.locationId !== null &&
+      descendantsOf(childrenMap(all), session.user.locationId).has(location.id);
+    if (!inScope || !manageableLevels(session.user.role).includes(location.level)) {
+      throw new LocalValidationError(
+        session.user.role === 'group_admin'
+          ? 'Admin kelompok hanya bisa mengelola desa di kelompoknya.'
+          : 'Anda tidak punya akses untuk mengelola wilayah ini.',
+      );
+    }
+    return all;
+  }
+
+  async function liveLocation(id: string) {
+    const location = await db.locations.get(id);
+    if (location?.deletedAt !== null) throw new LocalValidationError('Wilayah tidak ditemukan.');
+    return location;
+  }
+
+  async function createLocation(input: LocationInput): Promise<Location> {
+    const { session, time, base } = await context();
+    const data = parse(locationCreateSchema, input);
+    const parent = await db.locations.get(data.parentId);
+    if (parent?.deletedAt !== null) {
+      throw new LocalValidationError(
+        data.level === 'village'
+          ? 'Pilih kelompok untuk desa ini.'
+          : 'Pilih dinas untuk kelompok ini.',
+      );
+    }
+    const all = await db.locations.toArray();
+    const inScope =
+      session.user.locationId !== null &&
+      descendantsOf(childrenMap(all), session.user.locationId).has(parent.id);
+    if (!manageableLevels(session.user.role).includes(data.level) || !inScope) {
+      throw new LocalValidationError(
+        session.user.role === 'group_admin'
+          ? 'Admin kelompok hanya bisa menambah desa di kelompoknya.'
+          : 'Anda tidak punya akses untuk menambah wilayah di sini.',
+      );
+    }
+    const name = data.name.trim().replace(/\s+/g, ' ');
+    const errors = validateLocationPlacement({ ...data, name }, all);
+    if (errors.length > 0) throw new LocalValidationError(errors.join(' '), errors);
+    const row = parse(locationSchema, {
+      ...base(data.id),
+      parentId: data.parentId,
+      level: data.level,
+      name,
+      code: data.code,
+    });
+    await db.transaction('rw', db.locations, db.outbox, async () => {
+      await db.locations.add(row);
+      await enqueue(
+        db,
+        {
+          kind: 'location.create',
+          method: 'POST',
+          path: '/api/locations',
+          body: { id: row.id, parentId: row.parentId, level: row.level, name, code: row.code },
+          table: 'locations',
+          rowId: row.id,
+        },
+        time,
+      );
+    });
+    return done(row);
+  }
+
+  async function updateLocation(id: string, patch: LocationPatch): Promise<Location> {
+    const { session, deviceId, time } = await context();
+    const before = await liveLocation(id);
+    const all = await manageable(session, before);
+    const parsed = definedOnly(parse(locationPatchSchema, patch));
+    if (parsed.name !== undefined) parsed.name = parsed.name.trim().replace(/\s+/g, ' ');
+    const data = changedOnly(before, parsed);
+    if (Object.keys(data).length === 0) return before;
+    const next = { ...before, ...data };
+    const errors = validateLocationPlacement(next, all);
+    if (errors.length > 0) throw new LocalValidationError(errors.join(' '), errors);
+    const row = parse(locationSchema, { ...next, updatedAt: time, deviceId });
+    await db.transaction('rw', db.locations, db.outbox, async () => {
+      await db.locations.put(row);
+      await enqueue(
+        db,
+        {
+          kind: 'location.update',
+          method: 'PATCH',
+          path: `/api/locations/${id}`,
+          body: data,
+          table: 'locations',
+          rowId: id,
+        },
+        time,
+      );
+    });
+    return done(row);
+  }
+
+  async function deleteLocation(id: string): Promise<Location> {
+    const { session, deviceId, time } = await context();
+    const before = await liveLocation(id);
+    const all = await manageable(session, before);
+    const [farmers, users] = await Promise.all([db.farmers.toArray(), db.users.toArray()]);
+    const blocker = locationDeleteBlocker(
+      locationUsage(id, { locations: all, farmers, users }),
+      before.level,
+    );
+    if (blocker) throw new LocalValidationError(blocker);
+    const row = parse(locationSchema, { ...before, deletedAt: time, updatedAt: time, deviceId });
+    await db.transaction('rw', db.locations, db.outbox, async () => {
+      await db.locations.put(row);
+      await enqueue(
+        db,
+        {
+          kind: 'location.delete',
+          method: 'POST',
+          path: `/api/locations/${id}/delete`,
+          body: {},
+          table: 'locations',
           rowId: id,
         },
         time,
@@ -1147,6 +1291,9 @@ export function createRepo(
   return {
     createFarmer,
     updateFarmer,
+    createLocation,
+    updateLocation,
+    deleteLocation,
     createAnimal,
     updateAnimal,
     recordEvent,

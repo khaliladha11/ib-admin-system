@@ -78,6 +78,8 @@ export type {
   EventInput,
   FarmerInput,
   FarmerPatch,
+  LocationInput,
+  LocationPatch,
   RecordEventResult,
   Repo,
   ServiceRequestInput,

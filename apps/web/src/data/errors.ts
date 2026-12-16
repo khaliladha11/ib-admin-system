@@ -1,4 +1,5 @@
 // Error dari lapisan data lokal. Pesannya siap ditampilkan ke pengguna (Bahasa Indonesia).
+import { friendlyIssues, type ValidationIssue } from '@ib/shared';
 
 /** Data tidak valid, atau melanggar aturan yang sama dengan server (setara 400/403/404/422). */
 export class LocalValidationError extends Error {
@@ -27,10 +28,8 @@ export class NotSignedInError extends Error {
   }
 }
 
-/** Ubah ZodError menjadi LocalValidationError dengan pesan per kolom. */
-export function fromZodIssues(issues: readonly { path: PropertyKey[]; message: string }[]) {
-  const messages = issues.map((i) =>
-    i.path.length > 0 ? `${i.path.map(String).join('.')}: ${i.message}` : i.message,
-  );
+/** Ubah issue Zod menjadi LocalValidationError dengan kalimat Bahasa Indonesia per isian. */
+export function fromZodIssues(issues: readonly ValidationIssue[]) {
+  const messages = friendlyIssues(issues);
   return new LocalValidationError(messages.join(' '), messages);
 }

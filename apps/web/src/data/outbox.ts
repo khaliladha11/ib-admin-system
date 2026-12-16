@@ -20,7 +20,10 @@ export type OutboxKind =
   | 'tag.remove'
   | 'syncReview.discard'
   | 'feedback.create'
-  | 'isikhnasReport.create';
+  | 'isikhnasReport.create'
+  | 'location.create'
+  | 'location.update'
+  | 'location.delete';
 
 export interface OutboxEntry {
   /** Nomor urut otomatis (urutan kirim). */

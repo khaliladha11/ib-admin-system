@@ -27,6 +27,7 @@ import {
 import { useOnline } from '@/hooks/use-online';
 import { cn } from '@/lib/utils';
 
+import { NeedLocations } from './need-locations';
 import { useAdminScope } from './scope';
 
 const ROLE_FILTERS: (UserRole | 'semua')[] = [
@@ -37,6 +38,11 @@ const ROLE_FILTERS: (UserRole | 'semua')[] = [
   'agency_admin',
 ];
 const MIN_PASSWORD = 8;
+
+const LEVEL_PREFIX = { agency: 'Dinas', group: 'Kelompok', village: 'Desa' } as const;
+/** "Kelompok: KTT Maju" agar tingkat wilayah terlihat di pilihan. */
+const locationOptionLabel = (l: { name: string; level: keyof typeof LEVEL_PREFIX }) =>
+  `${LEVEL_PREFIX[l.level]}: ${l.name}`;
 
 function OfflineNotice() {
   const online = useOnline();
@@ -220,6 +226,23 @@ function UserForm({
   };
   const unlinked = farmers.filter((f) => !f.hasAccount);
   const isFarmer = form.role === 'farmer';
+  // Admin kelompok bekerja di satu kelompok; peran lain boleh di dinas, kelompok, atau desa.
+  const locationOptions =
+    form.role === 'group_admin' ? scope.inScope.filter((l) => l.level === 'group') : scope.inScope;
+  const locationValid = locationOptions.some((l) => l.id === form.locationId);
+  const setRole = (role: string) => {
+    setForm((f) => {
+      const options =
+        role === 'group_admin' ? scope.inScope.filter((l) => l.level === 'group') : scope.inScope;
+      return {
+        ...f,
+        role: role as UserRole,
+        locationId: options.some((l) => l.id === f.locationId)
+          ? f.locationId
+          : (options[0]?.id ?? ''),
+      };
+    });
+  };
 
   async function save() {
     setBusy(true);
@@ -244,7 +267,7 @@ function UserForm({
         if (isFarmer && !form.farmerId) {
           throw new LocalValidationError('Pilih data peternak yang dibuatkan akun.');
         }
-        if (!isFarmer && !form.locationId) throw new LocalValidationError('Pilih wilayah kerja.');
+        if (!isFarmer && !locationValid) throw new LocalValidationError('Pilih wilayah kerja.');
         if (form.password.length < MIN_PASSWORD) {
           throw new LocalValidationError(`Password minimal ${String(MIN_PASSWORD)} karakter.`);
         }
@@ -305,7 +328,7 @@ function UserForm({
             value={form.role}
             disabled={self}
             onChange={(e) => {
-              set('role')(e.target.value);
+              setRole(e.target.value);
             }}
           >
             {(roles.includes(form.role) ? roles : [form.role, ...roles]).map((r) => (
@@ -315,7 +338,24 @@ function UserForm({
             ))}
           </NativeSelect>
         </div>
-        {isFarmer && !user ? (
+        {isFarmer && !user && unlinked.length === 0 ? (
+          scope.villages.length === 0 ? (
+            <NeedLocations what="desa">
+              Akun peternak dibuat dari data peternak, dan peternak dicatat per desa. Tambahkan
+              kelompok dan desa dulu di halaman Wilayah.
+            </NeedLocations>
+          ) : (
+            <div
+              role="status"
+              className="flex flex-col items-start gap-2 rounded-xl bg-secondary p-3"
+            >
+              <p>Semua peternak sudah punya akun, atau belum ada data peternak.</p>
+              <Button asChild variant="outline">
+                <Link to="/peternak/baru">Tambah peternak dulu</Link>
+              </Button>
+            </div>
+          )
+        ) : isFarmer && !user ? (
           <div className="flex flex-col gap-1.5">
             <Label htmlFor={`${id}-farmer`}>Data peternak</Label>
             <NativeSelect
@@ -341,19 +381,25 @@ function UserForm({
               ))}
             </NativeSelect>
           </div>
+        ) : locationOptions.length === 0 ? (
+          <NeedLocations what="kelompok">
+            Admin kelompok bekerja di satu kelompok (KTT), tetapi belum ada kelompok di wilayah
+            Anda. Tambahkan kelompok dulu di halaman Wilayah.
+          </NeedLocations>
         ) : (
           <div className="flex flex-col gap-1.5">
             <Label htmlFor={`${id}-loc`}>Wilayah kerja</Label>
             <NativeSelect
               id={`${id}-loc`}
-              value={form.locationId}
+              value={locationValid ? form.locationId : ''}
               onChange={(e) => {
                 set('locationId')(e.target.value);
               }}
             >
-              {scope.inScope.map((l) => (
+              {!locationValid && <option value="">Pilih wilayah kerja</option>}
+              {locationOptions.map((l) => (
                 <option key={l.id} value={l.id}>
-                  {l.name}
+                  {locationOptionLabel(l)}
                 </option>
               ))}
             </NativeSelect>

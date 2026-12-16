@@ -268,5 +268,9 @@ export function useFarmerViews() {
 /** Lokasi (dinas, kelompok, desa) yang ada di perangkat. */
 export function useLocations() {
   const { db } = useDataLayer();
-  return useLiveQuery(() => db.locations.toArray(), [db]);
+  // Wilayah yang dihapus (soft delete, ikut pull) tidak ditampilkan.
+  return useLiveQuery(
+    async () => (await db.locations.toArray()).filter((l) => l.deletedAt === null),
+    [db],
+  );
 }

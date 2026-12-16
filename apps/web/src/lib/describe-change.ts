@@ -19,6 +19,9 @@ const KIND_TEXT: Record<OutboxEntry['kind'], string> = {
   'syncReview.discard': 'Buang catatan perlu dicek',
   'feedback.create': 'Masukan',
   'isikhnasReport.create': 'Tandai dilaporkan ke iSIKHNAS',
+  'location.create': 'Wilayah baru',
+  'location.update': 'Ubah wilayah',
+  'location.delete': 'Hapus wilayah',
 };
 
 export const EVENT_TEXT: Record<string, string> = {

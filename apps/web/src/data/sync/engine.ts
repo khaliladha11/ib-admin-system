@@ -19,6 +19,7 @@ import {
   syncReviewSchema,
   feedbackSchema,
   isikhnasReportSchema,
+  locationSchema,
   MAX_PUSH_CHANGES,
   type SyncChangeResult,
 } from '@ib/shared';
@@ -128,6 +129,10 @@ function serverRows(entry: OutboxEntry, body: unknown): ServerRows {
       return { feedback: parseOne(feedbackSchema, b) };
     case 'isikhnasReport.create':
       return { isikhnasReports: parseOne(isikhnasReportSchema, b) };
+    case 'location.create':
+    case 'location.update':
+    case 'location.delete':
+      return { locations: parseOne(locationSchema, b) };
     case 'serviceRequest.create':
     case 'serviceRequest.accept':
     case 'serviceRequest.assign':
