@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import Database from 'better-sqlite3';
-import { count } from 'drizzle-orm';
+import { count, type SQL } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import type { SQLiteTable } from 'drizzle-orm/sqlite-core';
 
@@ -29,6 +29,6 @@ export function createDb(file = resolveDatabasePath()) {
 export type Db = ReturnType<typeof createDb>['db'];
 
 /** Jumlah baris (sinkron). `db.$count()` mengembalikan builder async, jadi tidak dipakai. */
-export function countRows(db: Db, table: SQLiteTable): number {
-  return db.select({ n: count() }).from(table).get()?.n ?? 0;
+export function countRows(db: Db, table: SQLiteTable, where?: SQL): number {
+  return db.select({ n: count() }).from(table).where(where).get()?.n ?? 0;
 }

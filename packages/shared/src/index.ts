@@ -8,3 +8,4 @@ export * from './schemas';
 export * from './isikhnas';
 export * from './qr';
 export * from './sync';
+export * from './validation';

@@ -272,6 +272,30 @@ describe('pemasangan baru', () => {
     sqlite.close();
   });
 
+  it('FIRST_GROUP_NAME/FIRST_VILLAGE_NAME membuat kelompok dan desa pertama', async () => {
+    const { db, sqlite } = createDb(':memory:');
+    runMigrations(db);
+    await bootstrapDatabase(
+      db,
+      {
+        ADMIN_EMAIL: 'a@pos.test',
+        ADMIN_PASSWORD: 'rahasia-panjang',
+        FIRST_GROUP_NAME: ' KTT Maju ',
+        FIRST_VILLAGE_NAME: 'Desa Sukamaju',
+      },
+      T,
+    );
+    const rows = db.select().from(locations).all();
+    const agency = rows.find((l) => l.level === 'agency');
+    const group = rows.find((l) => l.level === 'group');
+    expect(group).toMatchObject({ name: 'KTT Maju', parentId: agency?.id });
+    expect(rows.find((l) => l.level === 'village')).toMatchObject({
+      name: 'Desa Sukamaju',
+      parentId: group?.id,
+    });
+    sqlite.close();
+  });
+
   it('DEMO_DATA=1 mengisi data contoh fiktif', async () => {
     const { db, sqlite } = createDb(':memory:');
     runMigrations(db);

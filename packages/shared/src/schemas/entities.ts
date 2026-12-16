@@ -30,6 +30,28 @@ export const locationSchema = baseRowSchema.extend({
   code: z.string().trim().max(50).nullable(),
 });
 
+/** Kode wilayah opsional: teks kosong dianggap tidak diisi. */
+const locationCode = z
+  .string()
+  .trim()
+  .max(50)
+  .nullish()
+  .transform((v) => (v === undefined || v === null || v === '' ? null : v));
+
+/** Tambah kelompok/desa (dinas hanya dibuat saat pemasangan). */
+export const locationCreateSchema = z.object({
+  id: idSchema.optional(),
+  parentId: idSchema,
+  level: z.enum(['group', 'village']),
+  name: requiredText(150),
+  code: locationCode,
+});
+
+/** Ubah nama/kode; tingkat dan induk tidak bisa diubah. */
+export const locationPatchSchema = z
+  .object({ name: requiredText(150), code: locationCode })
+  .partial();
+
 export const userSchema = baseRowSchema
   .extend({
     name: requiredText(150),

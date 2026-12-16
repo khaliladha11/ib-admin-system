@@ -108,6 +108,9 @@ const ROUTES: Record<SyncChangeKind, { method: 'POST' | 'PATCH'; path: RegExp }>
     path: new RegExp(`^/api/sync/reviews/${UUID}/discard$`),
   },
   'feedback.create': { method: 'POST', path: /^\/api\/feedback$/ },
+  'location.create': { method: 'POST', path: /^\/api\/locations$/ },
+  'location.update': { method: 'PATCH', path: new RegExp(`^/api/locations/${UUID}$`) },
+  'location.delete': { method: 'POST', path: new RegExp(`^/api/locations/${UUID}/delete$`) },
   'isikhnasReport.create': { method: 'POST', path: /^\/api\/isikhnas-reports$/ },
 };
 

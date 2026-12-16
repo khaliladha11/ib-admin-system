@@ -1,4 +1,5 @@
 import { z } from '@hono/zod-openapi';
+import { friendlyIssues } from '@ib/shared';
 import type { Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
@@ -57,6 +58,15 @@ export function errorBody(code: ErrorCode, message: string, details?: unknown) {
   return { error: details === undefined ? { code, message } : { code, message, details } };
 }
 
+/** Error validasi Zod → 400 dengan kalimat Bahasa Indonesia (`details.messages`) + rincian per kolom. */
+function validationBody(error: z.ZodError) {
+  const messages = friendlyIssues(error.issues);
+  return errorBody('VALIDATION_ERROR', messages.join(' ') || 'Data yang dikirim tidak valid.', {
+    messages,
+    ...z.flattenError(error),
+  });
+}
+
 /** Dipasang sebagai app.onError: semua error menjadi JSON dengan format yang sama. */
 export function handleError(err: Error, c: Context) {
   if (err instanceof ApiError) {
@@ -67,10 +77,7 @@ export function handleError(err: Error, c: Context) {
     return c.json(errorBody(code, err.message || 'Permintaan tidak valid.'), err.status);
   }
   if (err instanceof z.ZodError) {
-    return c.json(
-      errorBody('VALIDATION_ERROR', 'Data yang dikirim tidak valid.', z.flattenError(err)),
-      400,
-    );
+    return c.json(validationBody(err), 400);
   }
   console.error(err);
   return c.json(errorBody('INTERNAL_ERROR', 'Terjadi kesalahan di server.'), 500);
@@ -82,10 +89,7 @@ export function validationHook(
   c: Context,
 ) {
   if (!result.success) {
-    return c.json(
-      errorBody('VALIDATION_ERROR', 'Data yang dikirim tidak valid.', z.flattenError(result.error)),
-      400,
-    );
+    return c.json(validationBody(result.error), 400);
   }
   return undefined;
 }
