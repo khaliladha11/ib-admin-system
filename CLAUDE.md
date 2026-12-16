@@ -50,6 +50,8 @@ inseminator, dan admin kelompok/dinas.
   6.2 Laporan selesai (S/C, CR IB pertama, tren permintaan, waktu respons; Excel + cetak A4).
   6.3 ekspor iSIKHNAS selesai (halaman `/isikhnas`, pesan SMS, tanda sudah dilaporkan). Semua langkah
   di PROMPTS.md selesai kecuali 5.2 (menunggu pilot).
+- Sesudah 6.3: fitur **Wilayah** selesai (kelola kelompok/desa di instalasi tanpa data contoh, pesan
+  validasi ramah, tombol Tambah sapi, e2e `fresh-install.spec.ts` + job CI "E2E instalasi baru").
 
 ## Prinsip
 1. Offline-first: semua pencatatan harus bisa tanpa internet; sinkron menyusul.
@@ -116,6 +118,11 @@ inseminator, dan admin kelompok/dinas.
 - Ukuran bundel: `pnpm --filter @ib/web exec tsx scripts/bundle-size.ts` setelah build;
   `ANALYZE=1 pnpm build` menampilkan isi bundel awal per paket.
 - `pnpm test` / `pnpm typecheck` / `pnpm lint` (ESLint + Prettier check) / `pnpm format`
+- Project e2e `fresh` (`fresh-install.spec.ts`): server port 3101 dengan `data/e2e-fresh.sqlite` baru
+  dan hanya `ADMIN_EMAIL`/`ADMIN_PASSWORD` (`e2e/fresh-admin.ts`) + Vite 5176; admin membuat kelompok →
+  desa → petugas → peternak + akun, peternak menambah sapi + minta IB, admin menugaskan, petugas
+  mencatat IB → `7-wilayah-*.png`. Hanya project ini: `E2E_ONLY_FRESH=1 pnpm --filter @ib/web exec
+  playwright test --project fresh` (juga job CI).
 - `pnpm build` — build produksi web
 - `pnpm e2e` — Playwright 360×740 (`apps/web/e2e/`): menyalakan server port 3100 dengan
   `data/e2e.sqlite` yang diisi ulang + Vite port 5174, lalu menyimpan screenshot ke
@@ -312,6 +319,19 @@ inseminator, dan admin kelompok/dinas.
   kind `isikhnasReport.create`, outbox `provisional` karena HP lain bisa menandai lebih dulu → server
   menjawab 200 dengan tanda yang ada). Halaman `pages/isikhnas.tsx` (petugas: "Hanya catatan saya");
   salin lewat `lib/clipboard.ts`.
+- Wilayah: aturan murni di `packages/shared/src/domain/locations.ts` (`validateLocationPlacement`:
+  induk tepat satu tingkat di atas, agency tidak bisa dibuat, nama unik se-induk, kode unik;
+  `manageableLevels`: admin dinas → kelompok+desa, admin kelompok → desa; `locationDeleteBlocker`).
+  Server `routes/locations.ts`: `POST /api/locations` (idempoten lewat id), `PATCH /:id` (nama/kode
+  saja, tingkat dan induk tetap), `POST /:id/delete` (hapus lunak, 409 bila masih dipakai), audit.
+  Kind sinkron `location.create|update|delete`; web `repo.createLocation/updateLocation/deleteLocation`,
+  `useLocations` menyembunyikan yang terhapus. Halaman `pages/admin/locations.tsx` + model
+  `locations-model.ts`; keadaan kosong `need-locations.tsx` di form peternak/pengguna. Bootstrap:
+  `FIRST_GROUP_NAME`/`FIRST_VILLAGE_NAME` (opsional, ditanya `install.sh`).
+- Pesan validasi: `friendlyIssues` (`packages/shared/src/validation/messages.ts`) mengubah issue Zod
+  menjadi kalimat Indonesia (label kolom di `FIELD_LABELS`); dipakai `fromZodIssues` (web) dan
+  `validationBody` (server: `message` + `details.messages`). Pesan khusus skema yang sudah Indonesia
+  tetap dipakai.
 - Tes web memakai `fake-indexeddb` (di `src/test/setup.ts`) dan fixture
   `src/test/data-fixtures.ts` (DB baru per tes, fetch tiruan).
 - Logika reproduksi di `packages/shared/src/domain/`: `deriveReproStatus`,

@@ -50,6 +50,8 @@ Tips:
    - **Alamat IP komputer ini untuk HP**: biasanya sudah benar, misalnya `192.168.1.10`.
    - **Nama wilayah/pos**: misalnya `Pos IB Kecamatan Sukamaju`.
    - **Email akun admin**: misalnya `admin@pos-ib.lokal` (tidak perlu email sungguhan).
+   - **Nama kelompok (KTT) pertama** dan **nama desa pertama**: boleh dikosongkan. Kelompok dan
+     desa lain dibuat nanti di menu **Wilayah** (lihat [bagian 5](#5-membuka-aplikasi-dari-hp)).
 4. Tunggu. Pertama kali bisa **5–20 menit**, dan lebih lama di Raspberry Pi. Jangan matikan komputer.
 5. Setelah selesai, layar menampilkan:
    - alamat aplikasi, misalnya `https://192.168.1.10`;
@@ -149,9 +151,14 @@ Salin sertifikat dari komputer pos ke HP (kabel USB, Bluetooth, atau kirim lewat
 
 1. Di komputer pos atau HP admin, buka **Pos IB** dari menu admin. Halaman ini menampilkan **alamat** dan **kode QR**.
 2. Di HP, pindai QR itu dengan kamera, atau ketik alamatnya di Chrome, misalnya `https://192.168.1.10`.
-3. Masuk dengan akun masing-masing. Admin membuat akun petugas dan peternak di menu **Pengguna**.
-4. Pasang ke layar utama: di Chrome, ketuk menu **⋮**, lalu **Instal aplikasi** atau **Tambahkan ke layar utama**. Ikon sapi hijau **IB Ternak** akan muncul.
-5. Sejak itu aplikasi tetap bisa dibuka dan dipakai **tanpa sinyal**. Catatan terkirim ke server pos begitu HP kembali tersambung ke Wi-Fi pos.
+3. Langkah pertama admin dinas setelah instal: buka menu **Wilayah** (di HP: **Lainnya → Wilayah**),
+   lalu buat **kelompok** (KTT) dan **desa** di bawahnya. Tanpa desa, peternak belum bisa
+   ditambahkan; tanpa kelompok, akun petugas dan admin kelompok belum bisa dibuat.
+4. Setelah itu tambah peternak di menu **Peternak**, dan buat akun petugas serta peternak di menu
+   **Pengguna**. Admin kelompok bisa menambah desa di kelompoknya sendiri.
+5. Masuk dengan akun masing-masing.
+6. Pasang ke layar utama: di Chrome, ketuk menu **⋮**, lalu **Instal aplikasi** atau **Tambahkan ke layar utama**. Ikon sapi hijau **IB Ternak** akan muncul.
+7. Sejak itu aplikasi tetap bisa dibuka dan dipakai **tanpa sinyal**. Catatan terkirim ke server pos begitu HP kembali tersambung ke Wi-Fi pos.
 
 ## 6. Cadangan dan pemulihan
 

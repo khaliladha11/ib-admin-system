@@ -36,3 +36,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: bash scripts/test-caddy.sh
+
+  fresh-install:
+    name: E2E instalasi baru
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @ib/web exec playwright install --with-deps chromium
+      # Server dengan ADMIN_EMAIL/ADMIN_PASSWORD saja (tanpa data contoh): wilayah sampai IB tercatat.
+      - run: pnpm --filter @ib/web exec playwright test --project fresh --trace off
+        env:
+          E2E_ONLY_FRESH: '1'

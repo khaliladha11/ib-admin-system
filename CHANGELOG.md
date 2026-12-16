@@ -20,9 +20,25 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
   - tombol salin satu-satu atau sekaligus;
   - tanda "sudah dilaporkan" yang ikut sinkron;
   - ID pemilik dan ID hewan iSIKHNAS yang kosong bisa diisi langsung di halaman itu.
+- Halaman **Wilayah** (menu samping di PC, Lainnya di HP):
+  - admin dinas menambah, mengubah nama/kode, dan menghapus kelompok dan desa;
+  - admin kelompok mengelola desa di kelompoknya sendiri;
+  - wilayah yang masih dipakai peternak, pengguna, atau desa di bawahnya tidak bisa dihapus;
+  - bisa dikerjakan tanpa sinyal, ikut sinkron, dan tercatat di log audit.
+- Form Tambah peternak dan Tambah pengguna menjelaskan bila belum ada desa/kelompok dan menunjuk
+  ke halaman Wilayah, bukan menampilkan pilihan kosong.
+- Tombol **Tambah sapi** di halaman Ternak (sebelumnya hanya lewat Scan).
+- Instalasi pos: pertanyaan nama kelompok dan desa pertama di `scripts/install.sh`
+  (`FIRST_GROUP_NAME`, `FIRST_VILLAGE_NAME`).
+- Tes e2e "instalasi baru tanpa data contoh" (job CI "E2E instalasi baru"): dari server kosong
+  sampai IB tercatat.
 
 ### Diperbaiki
 
+- Di instalasi sungguhan (tanpa data contoh) tidak ada cara membuat desa dan kelompok, sehingga
+  Tambah peternak gagal dengan pesan "locationId: Invalid UUID".
+- Pesan validasi teknis (nama kolom bahasa Inggris, "Invalid UUID", dan sejenisnya) diganti
+  kalimat Bahasa Indonesia, baik dari HP maupun dari server.
 - Pos IB (4.3): `http://<IP>/sertifikat` tidak lagi dialihkan ke https (308), sehingga HP bisa
   mengunduh sertifikat root lewat http. Pengalihan otomatis Caddy dimatikan
   (`auto_https disable_redirects`); alamat http lain tetap dialihkan ke https (301).

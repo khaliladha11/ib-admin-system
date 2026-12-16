@@ -105,17 +105,17 @@ export function LocationsPage() {
         )}
       </section>
       {counts.village > 0 && (
-        <p className="text-muted-foreground">
-          Desa sudah siap. Lanjutkan ke{' '}
-          <Link to="/peternak/baru" className="font-semibold text-primary underline">
-            Tambah peternak
-          </Link>{' '}
-          atau{' '}
-          <Link to="/pengguna/baru" className="font-semibold text-primary underline">
-            Tambah pengguna
-          </Link>
-          .
-        </p>
+        <div className="flex flex-col gap-3">
+          <p className="text-muted-foreground">Desa sudah siap. Lanjutkan dengan:</p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            <Button asChild variant="outline">
+              <Link to="/peternak/baru">Tambah peternak</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/pengguna/baru">Tambah pengguna</Link>
+            </Button>
+          </div>
+        </div>
       )}
     </div>
   );

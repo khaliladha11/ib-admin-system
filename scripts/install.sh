@@ -83,6 +83,12 @@ else
   HOST_IP="$(ask 'Alamat IP komputer ini untuk HP' "$HOST_IP")"
   REGION="$(ask 'Nama wilayah/pos' 'Pos IB')"
   EMAIL="$(ask 'Email akun admin' 'admin@pos-ib.lokal')"
+  # Boleh dikosongkan: kelompok dan desa bisa dibuat nanti di menu Wilayah.
+  GROUP_NAME="$(ask 'Nama kelompok (KTT) pertama, kosongkan bila belum' '')"
+  VILLAGE_NAME=""
+  if [ -n "$GROUP_NAME" ]; then
+    VILLAGE_NAME="$(ask 'Nama desa pertama di kelompok itu, kosongkan bila belum' '')"
+  fi
   PASSWORD="$(tr -dc 'a-zA-Z0-9' </dev/urandom | head -c 12 || true)"
   cat >.env <<ENV
 # Dibuat oleh scripts/install.sh. Simpan baik-baik: berisi password admin awal.
@@ -91,6 +97,8 @@ REGION_NAME=$REGION
 ADMIN_NAME=Admin $REGION
 ADMIN_EMAIL=$EMAIL
 ADMIN_PASSWORD=$PASSWORD
+FIRST_GROUP_NAME=$GROUP_NAME
+FIRST_VILLAGE_NAME=$VILLAGE_NAME
 DEMO_DATA=${IB_DEMO:-0}
 BACKUP_KEEP=14
 TZ=Asia/Jakarta
