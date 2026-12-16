@@ -6,20 +6,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 
 ## [Belum dirilis]
 
+## [1.1.0] - 2026-12-16
+
+Wilayah untuk instalasi sungguhan dan perbaikan unduh sertifikat pos.
+
 ### Ditambahkan
 
-- Halaman **Laporan** untuk admin (6.2):
-  - S/C dan CR (dari IB pertama) per petugas, desa, dan bulan;
-  - tren permintaan IB per bulan dan waktu respons petugas;
-  - rumus dijelaskan di halaman.
-  - Dihitung di HP (juga offline) dengan fungsi `@ib/shared/analytics`.
-- Ekspor laporan ke **Excel (.xlsx)** yang dibuat langsung di perangkat tanpa library tambahan.
-  Untuk PDF ada tampilan **cetak A4** → Simpan sebagai PDF.
-- Halaman **Lapor iSIKHNAS** (6.3):
-  - pesan SMS siap kirim untuk BH, IB, PKB, KGG, LH, dan BB yang belum dilaporkan;
-  - tombol salin satu-satu atau sekaligus;
-  - tanda "sudah dilaporkan" yang ikut sinkron;
-  - ID pemilik dan ID hewan iSIKHNAS yang kosong bisa diisi langsung di halaman itu.
 - Halaman **Wilayah** (menu samping di PC, Lainnya di HP):
   - admin dinas menambah, mengubah nama/kode, dan menghapus kelompok dan desa;
   - admin kelompok mengelola desa di kelompoknya sendiri;
@@ -50,6 +42,18 @@ Rilis open-source pertama **IB Ternak**.
 
 ### Ditambahkan
 
+- Halaman **Laporan** untuk admin (6.2):
+  - S/C dan CR (dari IB pertama) per petugas, desa, dan bulan;
+  - tren permintaan IB per bulan dan waktu respons petugas;
+  - rumus dijelaskan di halaman.
+  - Dihitung di HP (juga offline) dengan fungsi `@ib/shared/analytics`.
+- Ekspor laporan ke **Excel (.xlsx)** yang dibuat langsung di perangkat tanpa library tambahan.
+  Untuk PDF ada tampilan **cetak A4** → Simpan sebagai PDF.
+- Halaman **Lapor iSIKHNAS** (6.3):
+  - pesan SMS siap kirim untuk BH, IB, PKB, KGG, LH, dan BB yang belum dilaporkan;
+  - tombol salin satu-satu atau sekaligus;
+  - tanda "sudah dilaporkan" yang ikut sinkron;
+  - ID pemilik dan ID hewan iSIKHNAS yang kosong bisa diisi langsung di halaman itu.
 - Lisensi AGPL-3.0, README baru, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, template
   issue dan pull request.
 - Lainnya → **Tentang aplikasi**: versi, lisensi, dan tautan kode sumber (`VITE_SOURCE_URL`).
@@ -136,7 +140,8 @@ Rilis open-source pertama **IB Ternak**.
 
 Versi skripsi (Express + PostgreSQL + React), diarsipkan di [`legacy/`](legacy/README.md).
 
-[Belum dirilis]: https://github.com/khaliladha11/ib-admin-system/compare/v1.0.0...HEAD
+[Belum dirilis]: https://github.com/khaliladha11/ib-admin-system/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/khaliladha11/ib-admin-system/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/khaliladha11/ib-admin-system/releases/tag/v1.0.0
 [0.5.0]: https://github.com/khaliladha11/ib-admin-system/releases/tag/v0.5.0
 [0.4.0]: https://github.com/khaliladha11/ib-admin-system/releases/tag/v0.4.0

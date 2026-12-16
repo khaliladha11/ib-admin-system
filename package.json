@@ -1,6 +1,6 @@
 {
   "name": "ib-admin-system",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "AGPL-3.0-only",
   "private": true,
   "description": "Sistem pencatatan siklus reproduksi sapi: rebuild dari skripsi IB Admin System",
