@@ -8,6 +8,10 @@ Panduan ini untuk petugas atau admin yang **bukan programmer**. Hasil akhirnya:
 
 Internet hanya dibutuhkan **sekali** saat memasang (mengunduh aplikasi) dan saat memperbarui.
 
+> Langkah-langkah ini belum dicoba di komputer pos dan HP sungguhan. Bila Anda mencobanya, ceritakan
+> hasilnya (berhasil atau macet di langkah mana) di issue: Linux/Raspberry Pi [#27](https://github.com/khaliladha11/ib-admin-system/issues/27),
+> Windows [#28](https://github.com/khaliladha11/ib-admin-system/issues/28), sertifikat di HP Android [#29](https://github.com/khaliladha11/ib-admin-system/issues/29).
+
 ## Isi
 
 1. [Yang dibutuhkan](#1-yang-dibutuhkan)

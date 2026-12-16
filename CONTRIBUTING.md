@@ -94,11 +94,21 @@ UPDATE_DOCS=1 pnpm --filter @ib/web exec playwright test e2e/guide.spec.ts --pro
 
 ## Ide untuk kontributor baru
 
-- Form catat **ternak keluar** (mati/dijual/dipotong, event `EXIT`) dan **catatan kesehatan**
-  (`HEALTH`). Datanya sudah didukung, tetapi belum ada form di layar.
-- Tombol **koreksi catatan** di riwayat sapi (event baru dengan `voidsEventId`).
-- Tanggal di form memakai format Indonesia (`27/11/2026`) di semua peramban.
-- Terjemahan istilah ke bahasa daerah (Jawa, Sunda, Bali, …) sebagai bahan diskusi.
+Tanpa menulis kode pun bisa membantu: coba IB Ternak di perangkat sungguhan dan laporkan hasilnya
+(label `help wanted`):
+
+- kamera Scan, label hasil cetak, dan aplikasi offline di HP: [#26](https://github.com/khaliladha11/ib-admin-system/issues/26);
+- memasang pos IB di Linux/Raspberry Pi [#27](https://github.com/khaliladha11/ib-admin-system/issues/27) atau Windows [#28](https://github.com/khaliladha11/ib-admin-system/issues/28);
+- memasang sertifikat pos di HP Android berbagai merek: [#29](https://github.com/khaliladha11/ib-admin-system/issues/29).
+
+Untuk kode, issue berlabel `good first issue`:
+
+- Form catat **ternak keluar** (mati/dijual/dipotong, event `EXIT`): [#16](https://github.com/khaliladha11/ib-admin-system/issues/16).
+- Form **catatan kesehatan** (`HEALTH`): [#17](https://github.com/khaliladha11/ib-admin-system/issues/17). Data keduanya sudah didukung, tetapi belum
+  ada form di layar.
+- Tombol **koreksi catatan** di riwayat sapi (event baru dengan `voidsEventId`): [#18](https://github.com/khaliladha11/ib-admin-system/issues/18).
+- Tanggal di form memakai format Indonesia (`27/11/2026`) di semua peramban: [#19](https://github.com/khaliladha11/ib-admin-system/issues/19).
+- Terjemahan istilah ke bahasa daerah (Jawa, Sunda, Bali, …) sebagai bahan diskusi: [#20](https://github.com/khaliladha11/ib-admin-system/issues/20).
 
 ## Lisensi kontribusi
 
