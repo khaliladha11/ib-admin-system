@@ -27,6 +27,7 @@ const AdminRequestsPage = lazyRouteComponent(
 );
 const FarmerFormPage = lazyRouteComponent(() => import('@/pages/admin/farmers'), 'FarmerFormPage');
 const FarmersPage = lazyRouteComponent(() => import('@/pages/admin/farmers'), 'FarmersPage');
+const LocationsPage = lazyRouteComponent(() => import('@/pages/admin/locations'), 'LocationsPage');
 const FollowUpsPage = lazyRouteComponent(() => import('@/pages/admin/follow-ups'), 'FollowUpsPage');
 const UserFormPage = lazyRouteComponent(() => import('@/pages/admin/users'), 'UserFormPage');
 const UsersPage = lazyRouteComponent(() => import('@/pages/admin/users'), 'UsersPage');
@@ -237,6 +238,12 @@ const farmerEditRoute = createRoute({
   component: FarmerFormPage,
   staticData: { title: 'Ubah peternak', focus: true, backTo: '/peternak' },
 });
+const locationsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/wilayah',
+  component: LocationsPage,
+  staticData: { title: 'Wilayah' },
+});
 const usersRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/pengguna',
@@ -266,6 +273,7 @@ const routeTree = rootRoute.addChildren([
   farmersRoute,
   farmerNewRoute,
   farmerEditRoute,
+  locationsRoute,
   usersRoute,
   userNewRoute,
   userEditRoute,

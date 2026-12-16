@@ -2,14 +2,22 @@
 // Jalankan: pnpm e2e (dari root). Screenshot setiap layar disimpan ke docs/screenshots/.
 import path from 'node:path';
 
-import { defineConfig } from '@playwright/test';
+import { defineConfig, type PlaywrightTestConfig } from '@playwright/test';
+
+type WebServer = Extract<PlaywrightTestConfig['webServer'], unknown[]>[number];
 
 import { FAKE_CAMERA_CODE, writeQrVideo } from './e2e/fake-camera.ts';
+import { FRESH_ADMIN } from './e2e/fresh-admin.ts';
 
 const SERVER_PORT = 3100;
 const WEB_PORT = 5174;
 /** Build produksi + service worker (project `pwa`). */
 const PREVIEW_PORT = 5175;
+/** Instalasi baru tanpa data contoh (project `fresh`): server + Vite sendiri. */
+const FRESH_SERVER_PORT = 3101;
+const FRESH_WEB_PORT = 5176;
+/** E2E_ONLY_FRESH=1 (job CI) hanya menyalakan server project `fresh`. */
+const ONLY_FRESH = process.env.E2E_ONLY_FRESH === '1';
 
 // Kamera palsu (halaman Scan): QR berisi URL label agar parseQrCode ikut teruji.
 const FAKE_VIDEO = path.resolve(import.meta.dirname, 'node_modules/.cache/ib-e2e/fake-camera.y4m');
@@ -38,6 +46,55 @@ export default defineConfig({
     },
   },
   webServer: [
+    {
+      // Instalasi sungguhan: database kosong, hanya ADMIN_EMAIL/ADMIN_PASSWORD (tanpa seed/demo).
+      command:
+        "node -e \"for (const f of ['data/e2e-fresh.sqlite','data/e2e-fresh.sqlite-wal','data/e2e-fresh.sqlite-shm']) require('fs').rmSync(f,{force:true})\" && pnpm exec tsx src/index.ts",
+      cwd: '../server',
+      env: {
+        DATABASE_URL: 'data/e2e-fresh.sqlite',
+        PORT: String(FRESH_SERVER_PORT),
+        COOKIE_SECURE: 'false',
+        ADMIN_EMAIL: FRESH_ADMIN.email,
+        ADMIN_PASSWORD: FRESH_ADMIN.password,
+        REGION_NAME: 'Dinas Peternakan Kabupaten Baru',
+        DEMO_MODE: '',
+        DEMO_DATA: '',
+        FIRST_GROUP_NAME: '',
+        FIRST_VILLAGE_NAME: '',
+        BACKUP_DISABLED: '1',
+      },
+      url: `http://localhost:${String(FRESH_SERVER_PORT)}/api/health`,
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+    {
+      command: `pnpm exec vite --port ${String(FRESH_WEB_PORT)} --strictPort`,
+      env: { VITE_API_PROXY_TARGET: `http://localhost:${String(FRESH_SERVER_PORT)}` },
+      url: `http://localhost:${String(FRESH_WEB_PORT)}`,
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+    ...(ONLY_FRESH ? [] : seededServers()),
+  ],
+  projects: [
+    { name: 'hp', testIgnore: /(pwa|two-devices|fresh-install)\.spec\.ts/ },
+    {
+      name: 'pwa',
+      testMatch: /(pwa|two-devices)\.spec\.ts/,
+      use: { baseURL: `http://localhost:${String(PREVIEW_PORT)}`, serviceWorkers: 'allow' },
+    },
+    {
+      name: 'fresh',
+      testMatch: /fresh-install\.spec\.ts/,
+      use: { baseURL: `http://localhost:${String(FRESH_WEB_PORT)}` },
+    },
+  ],
+});
+
+/** Server berisi data contoh (project `hp` dan `pwa`). */
+function seededServers(): WebServer[] {
+  return [
     {
       // Database khusus e2e, diisi ulang setiap kali agar hasilnya sama.
       command:
@@ -70,13 +127,5 @@ export default defineConfig({
       reuseExistingServer: false,
       timeout: 120_000,
     },
-  ],
-  projects: [
-    { name: 'hp', testIgnore: /(pwa|two-devices)\.spec\.ts/ },
-    {
-      name: 'pwa',
-      testMatch: /(pwa|two-devices)\.spec\.ts/,
-      use: { baseURL: `http://localhost:${String(PREVIEW_PORT)}`, serviceWorkers: 'allow' },
-    },
-  ],
-});
+  ];
+}

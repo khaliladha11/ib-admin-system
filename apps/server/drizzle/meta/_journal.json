@@ -43,6 +43,13 @@
       "when": 1795766943562,
       "tag": "0005_isikhnas_reports",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797385316432,
+      "tag": "0006_location_sync_kinds",
+      "breakpoints": true
     }
   ]
 }

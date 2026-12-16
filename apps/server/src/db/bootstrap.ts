@@ -1,6 +1,7 @@
 // Pemasangan baru (langkah 4.3): database kosong → buat wilayah + akun admin dinas pertama dari
 // env ADMIN_EMAIL/ADMIN_PASSWORD (diisi skrip instal), atau data contoh bila DEMO_DATA=1 atau
-// DEMO_MODE=1 (server latihan, langkah 5.1).
+// DEMO_MODE=1 (server latihan, langkah 5.1). FIRST_GROUP_NAME / FIRST_VILLAGE_NAME (opsional, dari
+// skrip instal) membuat kelompok dan desa pertama; selebihnya dibuat admin di halaman Wilayah.
 import { SERVER_DEVICE_ID, uuidv7 } from '@ib/shared';
 
 import { hashPassword } from '../auth/password';
@@ -50,6 +51,33 @@ export async function bootstrapDatabase(
         isActive: true,
       })
       .run();
+    const groupName = nonEmpty(env.FIRST_GROUP_NAME);
+    const villageName = nonEmpty(env.FIRST_VILLAGE_NAME);
+    if (groupName) {
+      const groupId = uuidv7(now);
+      tx.insert(locations)
+        .values({
+          ...base,
+          id: groupId,
+          parentId: locationId,
+          level: 'group',
+          name: groupName,
+          code: null,
+        })
+        .run();
+      if (villageName) {
+        tx.insert(locations)
+          .values({
+            ...base,
+            id: uuidv7(now),
+            parentId: groupId,
+            level: 'village',
+            name: villageName,
+            code: null,
+          })
+          .run();
+      }
+    }
   });
   return 'admin';
 }

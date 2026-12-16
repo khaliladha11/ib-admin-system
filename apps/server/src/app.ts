@@ -12,6 +12,7 @@ import { securityHeaders } from './http/security';
 import { registerAnimalRoutes } from './routes/animals';
 import { registerAuthRoutes } from './routes/auth';
 import { registerFarmerRoutes } from './routes/farmers';
+import { registerLocationRoutes } from './routes/locations';
 import { registerFeedbackRoutes } from './routes/feedback';
 import { registerIsikhnasRoutes } from './routes/isikhnas';
 import { registerReminderRoutes } from './routes/reminders';
@@ -73,6 +74,7 @@ export function createApp({ db, now = monotonicClock(), config }: AppDeps) {
 
   registerAuthRoutes(app);
   registerFarmerRoutes(app);
+  registerLocationRoutes(app);
   registerAnimalRoutes(app);
   registerServiceRequestRoutes(app);
   registerReminderRoutes(app);

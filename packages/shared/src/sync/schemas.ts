@@ -21,6 +21,9 @@ export const SYNC_CHANGE_KINDS = [
   'syncReview.discard',
   'feedback.create',
   'isikhnasReport.create',
+  'location.create',
+  'location.update',
+  'location.delete',
 ] as const;
 export type SyncChangeKind = (typeof SYNC_CHANGE_KINDS)[number];
 

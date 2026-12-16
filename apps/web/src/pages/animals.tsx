@@ -1,7 +1,7 @@
-import { useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { ListSkeleton } from '@/components/skeletons';
 import { Cow } from '@/components/icons/cow';
-import { Search, SearchX, X } from 'lucide-react';
+import { Plus, Search, SearchX, X } from 'lucide-react';
 import * as m from 'motion/react-m';
 import { useState } from 'react';
 
@@ -39,9 +39,14 @@ export function AnimalsPage() {
   if (!animals) return <ListSkeleton label="Memuat daftar ternak…" />;
   if (animals.length === 0) {
     return (
-      <EmptyState icon={Cow} art="meadow" title="Belum ada ternak di HP ini">
+      <EmptyState
+        icon={Cow}
+        art="meadow"
+        title="Belum ada ternak di HP ini"
+        action={<AddAnimalButton />}
+      >
         Daftar ternak muncul otomatis saat HP ada sinyal. Untuk memperbarui sekarang, sentuh tulisan
-        di kanan atas.
+        di kanan atas. Sapi baru bisa didaftarkan langsung dari sini.
       </EmptyState>
     );
   }
@@ -53,6 +58,7 @@ export function AnimalsPage() {
 
   return (
     <div className="flex flex-col gap-3">
+      <AddAnimalButton className="self-end" />
       <div className="relative">
         <Search
           aria-hidden="true"
@@ -167,5 +173,17 @@ export function AnimalsPage() {
         </ul>
       )}
     </div>
+  );
+}
+
+/** Daftarkan sapi baru tanpa scan (instalasi baru belum punya ternak sama sekali). */
+function AddAnimalButton({ className }: { className?: string }) {
+  return (
+    <Button asChild variant="outline" className={className}>
+      <Link to="/ternak/baru">
+        <Plus aria-hidden="true" />
+        Tambah sapi
+      </Link>
+    </Button>
   );
 }

@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useFarmerViews, useRepo, type FarmerView } from '@/data';
 import { normalizeSearch } from '@/lib/format';
 
+import { NeedLocations } from './need-locations';
 import { useAdminScope } from './scope';
 
 export function FarmersPage() {
@@ -135,6 +136,14 @@ export function FarmerFormPage() {
   const farmer = farmerId ? farmers.find((f) => f.id === farmerId) : undefined;
   if (farmerId && !farmer) {
     return <EmptyState icon={Users} title="Peternak tidak ditemukan" />;
+  }
+  if (!farmer && scope.villages.length === 0) {
+    return (
+      <NeedLocations what="desa">
+        Setiap peternak dicatat di satu desa, tetapi belum ada desa di wilayah Anda. Tambahkan
+        kelompok dan desa dulu di halaman Wilayah, lalu kembali ke sini.
+      </NeedLocations>
+    );
   }
   return <FarmerForm key={farmer?.id ?? 'baru'} farmer={farmer} villages={scope.villages} />;
 }
