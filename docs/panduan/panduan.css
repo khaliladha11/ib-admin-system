@@ -142,3 +142,43 @@ footer h3 {
 footer p {
   margin: 0;
 }
+/* Panduan lebih dari satu lembar (admin): setiap .sheet satu halaman A4. */
+.sheet + .sheet {
+  break-before: page;
+}
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+  font-size: 9.5pt;
+}
+.notes h3,
+.routine h3 {
+  margin: 0 0 0.5mm;
+  font-size: 10.5pt;
+}
+.notes p {
+  margin: 0;
+}
+code {
+  font-size: 8.5pt;
+}
+.routine {
+  border: 0.4mm solid var(--line);
+  border-left: 1.5mm solid var(--straw);
+  border-radius: 3mm;
+  padding: 3mm 4mm;
+}
+.routine ul {
+  margin: 0;
+  padding-left: 4.5mm;
+  display: grid;
+  gap: 1mm;
+}
+/* Lembar dengan satu baris langkah: sisa ruang ditaruh di atas footer, bukan di bawah langkah. */
+ol.steps.short {
+  flex: none;
+}
+footer {
+  margin-top: auto;
+}

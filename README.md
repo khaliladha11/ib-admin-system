@@ -54,7 +54,12 @@ kelahiran dari HP. Datanya tersimpan di HP dan terkirim sendiri ke server pos IB
 
 ### Di komputer sendiri (pengembang)
 
-Prasyarat: Node.js 22 (`.nvmrc`) dan pnpm 10.
+Prasyarat: Node.js 22 (`.nvmrc`). pnpm 10 tidak perlu dipasang terpisah: Corepack (bawaan Node.js)
+memakai versi yang tertulis di `packageManager` di `package.json`.
+
+```bash
+corepack enable
+```
 
 ```bash
 pnpm install
@@ -106,6 +111,10 @@ curl -fsSL https://raw.githubusercontent.com/khaliladha11/ib-admin-system/main/s
 
 Panduan lengkap untuk non-programmer ada di [`docs/INSTALL.md`](docs/INSTALL.md): Windows,
 memasang sertifikat di HP Android, cadangan dan pemulihan, ekspor/impor, dan masalah umum.
+Setelah terpasang, ikuti
+[Hari pertama setelah memasang](docs/INSTALL.md#6-hari-pertama-setelah-memasang): ganti password
+admin, buat wilayah dan akun, daftarkan sapi, sampai IB pertama tercatat. Panduan cetak untuk
+peternak, inseminator, dan admin ada di [`docs/panduan/`](docs/panduan/README.md).
 
 ## Asal-usul
 

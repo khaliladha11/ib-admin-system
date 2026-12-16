@@ -53,6 +53,9 @@ inseminator, dan admin kelompok/dinas.
 - Sesudah v1.1.0: **Ganti password** sendiri selesai (Lainnya → Ganti password, semua peran).
 - Rilis v1.1.0 disiapkan (versi 1.1.0, CHANGELOG, `docs/rilis/v1.1.0.md`); tag `v1.1.0` dan GitHub
   Release dibuat manual oleh pemilik repo.
+- Dokumentasi v1.1.0: `docs/INSTALL.md` bagian 6 "Hari pertama setelah memasang" (screenshot
+  `hari-pertama-*.png` dari `fresh-install.spec.ts`), panduan cetak admin `docs/panduan/admin.*`
+  (dua halaman), `corepack enable` di README/CONTRIBUTING, `UPDATE_DOCS=1` untuk screenshot.
 - Sesudah 6.3: fitur **Wilayah** selesai (kelola kelompok/desa di instalasi tanpa data contoh, pesan
   validasi ramah, tombol Tambah sapi, e2e `fresh-install.spec.ts` + job CI "E2E instalasi baru").
 
@@ -124,14 +127,17 @@ inseminator, dan admin kelompok/dinas.
 - Project e2e `fresh` (`fresh-install.spec.ts`): server port 3101 dengan `data/e2e-fresh.sqlite` baru
   dan hanya `ADMIN_EMAIL`/`ADMIN_PASSWORD` (`e2e/fresh-admin.ts`) + Vite 5176; admin membuat kelompok →
   desa → petugas → peternak + akun, peternak menambah sapi + minta IB, admin menugaskan, petugas
-  mencatat IB → `7-wilayah-*.png`. Hanya project ini: `E2E_ONLY_FRESH=1 pnpm --filter @ib/web exec
+  mencatat IB → `7-wilayah-*.png` dan `hari-pertama-*.png` (admin lebih dulu mengganti password ke
+  `FRESH_ADMIN.newPassword`; server diberi `PUBLIC_URL` https://192.168.1.20). Hanya project ini: `E2E_ONLY_FRESH=1 pnpm --filter @ib/web exec
   playwright test --project fresh` (juga job CI).
 - `password.spec.ts` (project `hp`): petugas baru dibuat lewat API, dua HP masuk; ganti password
   offline/salah/berhasil, HP lain dikeluarkan dan PIN-nya tidak berlaku → `8-ganti-password*.png`.
 - `pnpm build` — build produksi web
 - `pnpm e2e` — Playwright 360×740 (`apps/web/e2e/`): menyalakan server port 3100 dengan
-  `data/e2e.sqlite` yang diisi ulang + Vite port 5174, lalu menyimpan screenshot ke
-  `docs/screenshots/2.2-*.png` dan `2.3-*.png` (admin di 1280×800 + cek HP 360).
+  `data/e2e.sqlite` yang diisi ulang + Vite port 5174. Screenshot dan gambar/PDF panduan ditulis ke
+  `apps/web/test-results/docs/`; hanya `UPDATE_DOCS=1 pnpm e2e` yang menimpa `docs/screenshots/` dan
+  `docs/panduan/` (`e2e/docs-output.ts`: `SHOTS`, `GUIDE_OUT`, `GUIDE_SRC`). Di bawah, "menyimpan
+  X.png" berarti ke folder itu. Contoh: `2.2-*.png` dan `2.3-*.png` (admin di 1280×800 + cek HP 360).
   `review.spec.ts` menyimpan `2.4-sesudah-*.png` (atau awalan lain lewat `SHOT_PREFIX=...`) dan
   memeriksa target sentuh ≥ 44px + tanpa scroll ke samping (`e2e/checks.ts`). `labels.spec.ts`
   menyimpan `3.1-*.png` (halaman label, tampilan cetak A4, riwayat tag). `scan.spec.ts` memakai
@@ -142,7 +148,8 @@ inseminator, dan admin kelompok/dinas.
   halaman Pos IB (cadangan, ekspor lalu impor) → `4.3-*.png`. Di luar sandbox: `pnpm --filter @ib/web exec playwright install chromium`.
 - `uat.spec.ts`: masukan offline → terkirim → terlihat admin, catatan pemakaian + unduh CSV, mode demo
   (jawaban login/info ditandai demoMode di peramban) → `5.1-*.png`. `guide.spec.ts` membuat gambar
-  `docs/panduan/img/*.jpg` dan PDF A4 satu halaman `docs/panduan/*.pdf`.
+  `docs/panduan/img/*.jpg` (`p-`, `i-`, `a-` untuk admin) dan PDF A4 (`peternak`/`inseminator` satu
+  halaman, `admin` dua; tes juga memastikan isi lembar tidak terpotong).
 - Server latihan: `DEMO_MODE=1` di `.env`; `pnpm db:demo-reset` / `./scripts/pos.sh reset-demo`.
 - Pos IB: `docker compose up -d --build` (butuh `POS_HOST` di `.env`), `scripts/install.sh` (Linux/Pi
   satu baris), `scripts/pos.sh` (mulai/berhenti/alamat/cadangkan/pulihkan/sertifikat/perbarui).
