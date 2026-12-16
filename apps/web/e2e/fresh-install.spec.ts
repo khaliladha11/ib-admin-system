@@ -1,14 +1,15 @@
 // Penjaga instalasi sungguhan: server hanya diberi ADMIN_EMAIL/ADMIN_PASSWORD (tanpa data contoh,
 // tanpa DEMO_*, tanpa FIRST_*). Admin dinas membuat kelompok → desa → petugas → peternak + akunnya,
-// peternak menambah sapi dan meminta IB, admin menugaskan, petugas mencatat IB.
+// peternak menambah sapi dan meminta IB, admin menugaskan, petugas mencatat IB. Screenshot
+// `hari-pertama-*.png` dipakai di docs/INSTALL.md bagian "Hari pertama setelah memasang".
 import path from 'node:path';
 
 import { expect, test, type Browser, type Page } from '@playwright/test';
 
 import { checkTargets } from './checks';
 import { FRESH_ADMIN } from './fresh-admin';
+import { SHOTS } from './docs-output';
 
-const SHOTS = path.resolve(import.meta.dirname, '../../../docs/screenshots');
 const GROUP = 'Kelompok Tani Maju';
 const VILLAGE = 'Desa Sukamulya';
 const INSEMINATOR = { name: 'Rudi Petugas', phone: '081399990001', password: 'petugas-pos-1' };
@@ -20,6 +21,12 @@ test.describe.configure({ mode: 'serial' });
 async function shot(page: Page, name: string) {
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(SHOTS, `7-wilayah-${name}.png`) });
+}
+
+/** Screenshot untuk docs/INSTALL.md bagian "Hari pertama setelah memasang". */
+async function day1(page: Page, name: string) {
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(SHOTS, `hari-pertama-${name}.png`) });
 }
 
 async function login(page: Page, identifier: string, password: string, home: string) {
@@ -53,8 +60,18 @@ test('instalasi baru tanpa data contoh: wilayah sampai IB tercatat', async ({
   test.setTimeout(180_000);
   const admin = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 
-  // 1. Admin dinas masuk. Belum ada desa: Tambah peternak menjelaskan dan menunjuk ke Wilayah.
+  // 1. Admin dinas masuk dan langsung mengganti password awal.
   await login(admin, FRESH_ADMIN.email, FRESH_ADMIN.password, 'Ringkasan');
+  await admin.goto('/lainnya');
+  await admin.getByRole('link', { name: 'Ganti password' }).click();
+  await admin.getByLabel('Password lama').fill(FRESH_ADMIN.password);
+  await admin.getByLabel(/^Password baru/).fill(FRESH_ADMIN.newPassword);
+  await admin.getByLabel('Ulangi password baru').fill(FRESH_ADMIN.newPassword);
+  await day1(admin, '01-ganti-password');
+  await admin.getByRole('button', { name: 'Ganti password' }).click();
+  await expect(admin.getByText('Password sudah diganti.')).toBeVisible();
+
+  // Belum ada desa: Tambah peternak menjelaskan dan menunjuk ke Wilayah.
   await admin.goto('/peternak/baru');
   await expect(admin.getByRole('heading', { name: 'Belum ada desa' })).toBeVisible();
   await expect(admin.getByRole('button', { name: 'Simpan peternak' })).toHaveCount(0);
@@ -75,6 +92,7 @@ test('instalasi baru tanpa data contoh: wilayah sampai IB tercatat', async ({
   await admin.getByLabel('Nama desa').fill(VILLAGE);
   await admin.getByRole('button', { name: 'Simpan desa' }).click();
   await expect(admin.getByText(VILLAGE).first()).toBeVisible();
+  await day1(admin, '02-wilayah');
   await allSent(admin);
 
   // 3. Petugas di kelompok itu (manajemen pengguna online, wilayah sudah terkirim).
@@ -84,6 +102,7 @@ test('instalasi baru tanpa data contoh: wilayah sampai IB tercatat', async ({
   await admin.getByLabel(/^Nomor HP/).fill(INSEMINATOR.phone);
   await admin.getByLabel('Wilayah kerja').selectOption({ label: `Kelompok: ${GROUP}` });
   await admin.getByLabel(/Password awal/).fill(INSEMINATOR.password);
+  await day1(admin, '03-akun-petugas');
   await admin.getByRole('button', { name: 'Buat akun' }).click();
   await expect(admin.getByRole('cell', { name: INSEMINATOR.name, exact: true })).toBeVisible();
 
@@ -92,6 +111,7 @@ test('instalasi baru tanpa data contoh: wilayah sampai IB tercatat', async ({
   await admin.getByLabel('Nama peternak').fill(FARMER.name);
   await admin.getByLabel(/Nomor HP/).fill(FARMER.phone);
   await expect(admin.getByLabel('Desa')).toHaveValue(/.+/);
+  await day1(admin, '04-peternak');
   await admin.getByRole('button', { name: 'Simpan peternak' }).click();
   await expect(admin.getByRole('cell', { name: FARMER.name, exact: true })).toBeVisible();
   await allSent(admin);
@@ -104,6 +124,7 @@ test('instalasi baru tanpa data contoh: wilayah sampai IB tercatat', async ({
     .click();
   await admin.getByRole('link', { name: 'Buat akun aplikasi' }).click();
   await admin.getByLabel(/Password awal/).fill(FARMER.password);
+  await day1(admin, '05-akun-peternak');
   await admin.getByRole('button', { name: 'Buat akun' }).click();
   await expect(admin.getByRole('cell', { name: FARMER.name, exact: true })).toBeVisible();
 
@@ -122,6 +143,7 @@ test('instalasi baru tanpa data contoh: wilayah sampai IB tercatat', async ({
   await farmer.getByRole('link', { name: 'Tambah sapi' }).first().click();
   await farmer.getByLabel('Nama panggilan (boleh kosong)').fill(COW);
   await farmer.getByRole('radio', { name: 'Betina' }).click();
+  await day1(farmer, '06-tambah-sapi');
   await farmer.getByRole('button', { name: 'Simpan sapi' }).click();
   await expect(farmer.getByText(COW).first()).toBeVisible();
 
@@ -129,6 +151,7 @@ test('instalasi baru tanpa data contoh: wilayah sampai IB tercatat', async ({
   await farmer.getByRole('link', { name: 'Minta petugas IB atau PKB' }).click();
   await farmer.getByRole('button', { name: 'Ajukan IB' }).click();
   await expect(farmer.getByText('Menunggu verifikasi').first()).toBeVisible();
+  await day1(farmer, '09-minta-ib');
   await allSent(farmer);
 
   // 6. Admin memverifikasi dan menugaskan ke petugas.
@@ -144,9 +167,20 @@ test('instalasi baru tanpa data contoh: wilayah sampai IB tercatat', async ({
   await admin
     .getByLabel('Tugaskan ke petugas')
     .selectOption({ label: `${INSEMINATOR.name}, ${INSEMINATOR.phone}` });
+  await day1(admin, '10-tugaskan');
   await admin.getByRole('button', { name: 'Verifikasi dan tugaskan' }).click();
   await expect(admin.getByText(/Diverifikasi dan ditugaskan ke /)).toBeVisible();
   await allSent(admin);
+
+  // Label QR untuk sapi yang sudah terdaftar, dan alamat + QR untuk memasang aplikasi di HP.
+  await admin.goto('/label');
+  await expect(admin.getByRole('heading', { level: 1, name: 'Cetak label' })).toBeVisible();
+  await expect(admin.getByText(COW).first()).toBeVisible();
+  await day1(admin, '07-label-qr');
+  await admin.goto('/pos');
+  await expect(admin.getByText('https://192.168.1.20', { exact: true })).toBeVisible();
+  await expect(admin.getByRole('img', { name: /Kode QR alamat aplikasi/ })).toBeVisible();
+  await day1(admin, '08-pasang-di-hp');
 
   // 7. Petugas di HP: terima tugas, catat IB.
   const vet = await phone(browser);
@@ -166,12 +200,22 @@ test('instalasi baru tanpa data contoh: wilayah sampai IB tercatat', async ({
   await vet.getByLabel('Kode straw').fill('ST-001');
   await vet.getByLabel('ID pejantan').fill('PJ-77');
   await vet.getByLabel('Batch').fill('B-2026');
+  await day1(vet, '11-catat-ib');
   await vet.getByRole('button', { name: 'Simpan IB' }).click();
   await expect(vet.getByText('IB tersimpan di HP ini.')).toBeVisible();
   await allSent(vet);
 
+  // Admin melihat permintaan selesai.
+  await expect(async () => {
+    await admin.goto('/permintaan');
+    await expect(admin.getByRole('row').filter({ hasText: COW })).toContainText('Selesai', {
+      timeout: 3_000,
+    });
+  }).toPass({ timeout: 30_000 });
+  await day1(admin, '12-selesai');
+
   const adminPhone = await phone(browser);
-  await login(adminPhone, FRESH_ADMIN.email, FRESH_ADMIN.password, 'Ringkasan');
+  await login(adminPhone, FRESH_ADMIN.email, FRESH_ADMIN.newPassword, 'Ringkasan');
   await adminPhone.goto('/wilayah');
   await expect(adminPhone.getByText(VILLAGE).first()).toBeVisible();
   await checkTargets(adminPhone, 'wilayah-hp');
@@ -180,7 +224,7 @@ test('instalasi baru tanpa data contoh: wilayah sampai IB tercatat', async ({
   // 8. Server: IB tercatat, permintaan selesai, status sapi menunggu PKB.
   const api = await playwright.request.newContext({ baseURL });
   const res = await api.post('/api/auth/login', {
-    data: { identifier: FRESH_ADMIN.email, password: FRESH_ADMIN.password },
+    data: { identifier: FRESH_ADMIN.email, password: FRESH_ADMIN.newPassword },
   });
   expect(res.ok()).toBe(true);
   const animals = (await (await api.get('/api/animals')).json()) as {

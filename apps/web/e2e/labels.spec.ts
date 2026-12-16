@@ -5,8 +5,8 @@ import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 import { checkTargets } from './checks';
+import { SHOTS } from './docs-output';
 
-const SHOTS = path.resolve(import.meta.dirname, '../../../docs/screenshots');
 const PATTERN = /^IB-[2-9A-HJ-NP-Z]{5}$/;
 
 async function shot(page: Page, name: string, check = true) {

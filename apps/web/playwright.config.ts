@@ -1,5 +1,6 @@
 // Uji end-to-end di viewport HP 360×740 terhadap server sungguhan berisi data contoh fiktif.
-// Jalankan: pnpm e2e (dari root). Screenshot setiap layar disimpan ke docs/screenshots/.
+// Jalankan: pnpm e2e (dari root). Screenshot disimpan ke test-results/docs/; UPDATE_DOCS=1 menulis
+// ke docs/screenshots/ dan docs/panduan/ (e2e/docs-output.ts).
 import path from 'node:path';
 
 import { defineConfig, type PlaywrightTestConfig } from '@playwright/test';
@@ -58,6 +59,8 @@ export default defineConfig({
         ADMIN_EMAIL: FRESH_ADMIN.email,
         ADMIN_PASSWORD: FRESH_ADMIN.password,
         REGION_NAME: 'Dinas Peternakan Kabupaten Baru',
+        PUBLIC_URL: 'https://192.168.1.20',
+        CERT_URL: 'http://192.168.1.20/sertifikat',
         DEMO_MODE: '',
         DEMO_DATA: '',
         FIRST_GROUP_NAME: '',

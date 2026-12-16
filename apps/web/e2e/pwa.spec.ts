@@ -5,8 +5,7 @@ import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 import { checkTargets } from './checks';
-
-const SHOTS = path.resolve(import.meta.dirname, '../../../docs/screenshots');
+import { SHOTS } from './docs-output';
 
 async function shot(page: Page, name: string) {
   await page.waitForTimeout(500);

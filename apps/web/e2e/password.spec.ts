@@ -6,8 +6,8 @@ import path from 'node:path';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 
 import { checkTargets } from './checks';
+import { SHOTS } from './docs-output';
 
-const SHOTS = path.resolve(import.meta.dirname, '../../../docs/screenshots');
 const ADMIN = { identifier: 'admin.ktt01@contoh.test', password: 'contoh123' };
 const OLD = 'password-awal-1';
 const NEW = 'password-sendiri-2';

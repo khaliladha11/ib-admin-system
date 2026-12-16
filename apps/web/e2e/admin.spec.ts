@@ -2,8 +2,8 @@
 import path from 'node:path';
 
 import { expect, test, type Page } from '@playwright/test';
+import { SHOTS } from './docs-output';
 
-const SHOTS = path.resolve(import.meta.dirname, '../../../docs/screenshots');
 const PASSWORD = 'contoh123';
 const ADMIN = 'admin.ktt01@contoh.test';
 const FARMER = '081200000100';

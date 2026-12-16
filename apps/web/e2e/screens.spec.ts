@@ -2,8 +2,8 @@
 import path from 'node:path';
 
 import { expect, test, type Page } from '@playwright/test';
+import { SHOTS } from './docs-output';
 
-const SHOTS = path.resolve(import.meta.dirname, '../../../docs/screenshots');
 const PASSWORD = 'contoh123';
 const INSEMINATOR = '081200000201'; // Andi: punya tugas IB yang sudah ditugaskan (seed)
 const FARMER = '081200000103'; // Siti: pemilik sapi yang dimintakan IB
