@@ -6,6 +6,22 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), ve
 
 ## [Belum dirilis]
 
+### Ditambahkan
+
+- **Lainnya → Ganti password** untuk semua peran: password lama, password baru (minimal 8
+  karakter), dan ulangi. Endpoint baru `POST /api/auth/password` memeriksa password lama, dibatasi
+  percobaannya seperti masuk (429 + `Retry-After`), dan tercatat di log audit tanpa isi password.
+  - Sesi lain akun itu berakhir; sesi di HP ini tetap, begitu juga PIN-nya.
+  - HP lain yang masih masuk diminta masuk lagi dengan password baru, dan PIN di HP itu dihapus.
+    Data yang belum terkirim di HP itu tetap ada dan terkirim setelah masuk.
+  - Hanya saat online; tanpa sambungan ke server tampil pesan yang jelas.
+- Halaman pengguna admin untuk akun sendiri menunjuk ke menu Ganti password.
+
+### Diubah
+
+- Atur ulang password oleh admin juga mengakhiri sesi dengan alasan yang sama, sehingga PIN di HP
+  pengguna itu tidak berlaku lagi.
+
 ## [1.1.0] - 2026-12-16
 
 Wilayah untuk instalasi sungguhan dan perbaikan unduh sertifikat pos.

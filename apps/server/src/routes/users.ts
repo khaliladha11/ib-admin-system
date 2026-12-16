@@ -5,11 +5,11 @@
 //   atau menonaktifkan dirinya sendiri.
 // - Akun peternak ditautkan ke data peternak (farmers.user_id).
 import { createRoute, z, type OpenAPIHono } from '@hono/zod-openapi';
-import { phoneSchema, USER_ROLES, type UserRole } from '@ib/shared';
+import { newPasswordSchema, phoneSchema, USER_ROLES, type UserRole } from '@ib/shared';
 import { and, eq, isNull, or } from 'drizzle-orm';
 
 import { hashPassword } from '../auth/password';
-import { toAuthUser } from '../auth/session';
+import { revokeSessions, toAuthUser } from '../auth/session';
 import { ADMIN_ROLES, coversLocation, requireRole, type Scope } from '../auth/scope';
 import type { Db } from '../db/client';
 import { farmers, sessions, users } from '../db/schema';
@@ -18,12 +18,7 @@ import type { AppEnv } from '../http/env';
 import { idParamSchema, jsonBody, jsonContent, listOf, userDtoSchema } from '../http/schemas';
 import { assertNewId, audit, changedFields, newRow, scopeOf, type AppContext } from './helpers';
 
-export const MIN_PASSWORD_LENGTH = 8;
-
-const password = z
-  .string()
-  .min(MIN_PASSWORD_LENGTH, `Password minimal ${String(MIN_PASSWORD_LENGTH)} karakter.`)
-  .max(200);
+const password = newPasswordSchema;
 const normalizePhone = (v: string) => v.replace(/[\s-]/g, '');
 const phoneInput = z.string().transform(normalizePhone).pipe(phoneSchema);
 
@@ -285,7 +280,7 @@ export function registerUserRoutes(app: OpenAPIHono<AppEnv>) {
           .set({ passwordHash, updatedAt: time, deviceId: c.var.deviceId })
           .where(eq(users.id, target.id))
           .run();
-        tx.delete(sessions).where(eq(sessions.userId, target.id)).run();
+        revokeSessions(tx, target.id, time, null);
         audit(c, tx, {
           tableName: 'users',
           rowId: target.id,

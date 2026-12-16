@@ -1,15 +1,24 @@
 import { createRoute, z, type OpenAPIHono } from '@hono/zod-openapi';
+import { changePasswordSchema } from '@ib/shared';
 import { and, eq, isNull, or, sql } from 'drizzle-orm';
 
-import { verifyPassword } from '../auth/password';
+import { hashPassword, verifyPassword } from '../auth/password';
 import { loadScope } from '../auth/scope';
-import { endSession, requireUser, startSession, toAuthUser, type AuthUser } from '../auth/session';
+import {
+  currentSessionId,
+  endSession,
+  requireUser,
+  revokeSessions,
+  startSession,
+  toAuthUser,
+  type AuthUser,
+} from '../auth/session';
 import { users } from '../db/schema';
 import { ApiError, errorResponses, tooManyResponse } from '../http/errors';
 import type { AppEnv } from '../http/env';
 import { jsonBody, jsonContent, userDtoSchema } from '../http/schemas';
 import { dataGeneration } from '../ops/demo';
-import type { AppContext } from './helpers';
+import { audit, type AppContext } from './helpers';
 
 const loginBodySchema = z
   .object({
@@ -18,6 +27,17 @@ const loginBodySchema = z
     password: z.string().min(1).max(200),
   })
   .openapi('LoginRequest');
+
+const changePasswordBodySchema = z.object(changePasswordSchema.shape).openapi('ChangePassword', {
+  description: 'Password lama dan password baru (minimal 8 karakter, berbeda dari yang lama).',
+});
+
+const changePasswordResultSchema = z
+  .object({
+    /** Jumlah sesi lain (perangkat/peramban lain) yang diakhiri. */
+    endedSessions: z.number().int(),
+  })
+  .openapi('ChangePasswordResult');
 
 const meSchema = z
   .object({
@@ -50,6 +70,15 @@ function meOf(c: AppContext, user: AuthUser) {
 
 const tags = ['Autentikasi'];
 
+function tooManyAttempts(c: AppContext, wait: number, what: string): never {
+  c.header('retry-after', String(wait));
+  throw new ApiError(
+    429,
+    'TOO_MANY_REQUESTS',
+    `Terlalu banyak percobaan ${what}. Coba lagi dalam ${String(Math.ceil(wait / 60))} menit.`,
+  );
+}
+
 export function registerAuthRoutes(app: OpenAPIHono<AppEnv>) {
   app.openapi(
     createRoute({
@@ -70,14 +99,7 @@ export function registerAuthRoutes(app: OpenAPIHono<AppEnv>) {
       const ip = clientIp(c);
       const limiter = c.var.loginLimiter;
       const wait = limiter.retryAfter(identifier, ip, c.var.now());
-      if (wait !== null) {
-        c.header('retry-after', String(wait));
-        throw new ApiError(
-          429,
-          'TOO_MANY_REQUESTS',
-          `Terlalu banyak percobaan masuk. Coba lagi dalam ${String(Math.ceil(wait / 60))} menit.`,
-        );
-      }
+      if (wait !== null) tooManyAttempts(c, wait, 'masuk');
       const phone = identifier.replace(/[\s-]/g, '');
       const row = c.var.db
         .select()
@@ -128,6 +150,67 @@ export function registerAuthRoutes(app: OpenAPIHono<AppEnv>) {
     (c) => {
       const user = requireUser(c);
       return c.json(meOf(c, user), 200);
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: 'post',
+      path: '/api/auth/password',
+      tags,
+      summary:
+        'Ganti password akun sendiri (password lama wajib benar). Sesi lain berakhir; sesi ini tetap.',
+      security: [{ cookieAuth: [] }],
+      request: jsonBody(changePasswordBodySchema),
+      responses: {
+        200: jsonContent(changePasswordResultSchema, 'Password diganti'),
+        400: errorResponses[400],
+        401: errorResponses[401],
+        429: tooManyResponse,
+      },
+    }),
+    async (c) => {
+      const user = requireUser(c);
+      const body = changePasswordSchema.safeParse(c.req.valid('json'));
+      if (!body.success) throw body.error;
+      const { currentPassword, newPassword } = body.data;
+      // Batas percobaan sama dengan masuk, dihitung per akun (bukan per isian) dan per IP.
+      const key = `user:${user.id}`;
+      const ip = clientIp(c);
+      const limiter = c.var.loginLimiter;
+      const wait = limiter.retryAfter(key, ip, c.var.now());
+      if (wait !== null) tooManyAttempts(c, wait, 'ganti password');
+
+      const row = c.var.db.select().from(users).where(eq(users.id, user.id)).get();
+      if (!row || !(await verifyPassword(row.passwordHash, currentPassword))) {
+        limiter.failed(key, ip, c.var.now());
+        const message = 'Password lama salah.';
+        throw new ApiError(400, 'VALIDATION_ERROR', message, {
+          messages: [message],
+          fieldErrors: { currentPassword: [message] },
+        });
+      }
+      limiter.succeeded(key, ip);
+
+      const passwordHash = await hashPassword(newPassword);
+      const time = c.var.now();
+      const keep = currentSessionId(c);
+      const endedSessions = c.var.db.transaction((tx) => {
+        tx.update(users)
+          .set({ passwordHash, updatedAt: time, deviceId: c.var.deviceId })
+          .where(eq(users.id, user.id))
+          .run();
+        const ended = revokeSessions(tx, user.id, time, keep);
+        audit(c, tx, {
+          tableName: 'users',
+          rowId: user.id,
+          action: 'update',
+          before: null,
+          after: { passwordChanged: true, endedSessions: ended },
+        });
+        return ended;
+      });
+      return c.json({ endedSessions }, 200);
     },
   );
 }

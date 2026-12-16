@@ -43,6 +43,10 @@ const PosPage = lazyRouteComponent(() => import('@/pages/admin/pos'), 'PosPage')
 const IsikhnasPage = lazyRouteComponent(() => import('@/pages/isikhnas'), 'IsikhnasPage');
 const ReportsPage = lazyRouteComponent(() => import('@/pages/admin/reports'), 'ReportsPage');
 const FeedbackPage = lazyRouteComponent(() => import('@/pages/feedback'), 'FeedbackPage');
+const ChangePasswordPage = lazyRouteComponent(
+  () => import('@/pages/change-password'),
+  'ChangePasswordPage',
+);
 const UsagePage = lazyRouteComponent(() => import('@/pages/usage'), 'UsagePage');
 const LabelsPage = lazyRouteComponent(() => import('@/pages/labels/labels-page'), 'LabelsPage');
 const DevComponentsPage = lazyRouteComponent(
@@ -165,6 +169,12 @@ const feedbackRoute = createRoute({
   path: '/masukan',
   component: FeedbackPage,
   staticData: { title: 'Beri masukan', focus: true, backTo: '/lainnya' },
+});
+const changePasswordRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/ganti-password',
+  component: ChangePasswordPage,
+  staticData: { title: 'Ganti password', focus: true, backTo: '/lainnya' },
 });
 const usageRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -292,6 +302,7 @@ const routeTree = rootRoute.addChildren([
   reportsRoute,
   isikhnasRoute,
   feedbackRoute,
+  changePasswordRoute,
   usageRoute,
   devRoute,
 ]);

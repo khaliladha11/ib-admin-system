@@ -93,7 +93,23 @@ export async function signOut(db: IbDb, api: ApiClient): Promise<void> {
   } catch {
     // Offline: cookie tetap kedaluwarsa sendiri; sesi lokal tetap dihapus.
   }
-  // PIN milik akun ini; data lokal tetap ada sampai akun lain masuk (lihat signIn).
+  await endLocalSession(db);
+}
+
+/**
+ * Akhiri sesi di perangkat ini tanpa menghubungi server: sesi dan PIN dihapus, aplikasi terkunci
+ * sampai masuk lagi dengan password. Data lokal (termasuk yang belum terkirim) tetap ada sampai
+ * akun lain masuk (lihat signIn).
+ */
+export async function endLocalSession(db: IbDb): Promise<void> {
   await db.meta.bulkDelete(['session', 'pin']);
   lockApp();
+}
+
+/** Ganti password akun sendiri. ONLINE-ONLY: password lama diperiksa server. */
+export async function changePassword(
+  api: ApiClient,
+  input: { currentPassword: string; newPassword: string },
+): Promise<{ endedSessions: number }> {
+  return api.request<{ endedSessions: number }>('POST', '/api/auth/password', input);
 }

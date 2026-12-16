@@ -56,7 +56,7 @@ Tips:
 5. Setelah selesai, layar menampilkan:
    - alamat aplikasi, misalnya `https://192.168.1.10`;
    - alamat sertifikat, misalnya `http://192.168.1.10/sertifikat`;
-   - letak **password admin awal**, yaitu file `~/ib-ternak/.env` di baris `ADMIN_PASSWORD`. Catat password itu, lalu ganti setelah masuk.
+   - letak **password admin awal**, yaitu file `~/ib-ternak/.env` di baris `ADMIN_PASSWORD`. Catat password itu, lalu setelah masuk ganti di **Lainnya → Ganti password** (lihat [bagian 5](#5-membuka-aplikasi-dari-hp)).
 
 Ingin mencoba dengan data contoh fiktif dulu? Jalankan dengan `IB_DEMO=1`:
 
@@ -101,6 +101,8 @@ Akun contohnya: `admin.dinas@contoh.test`, password `contoh123`.
    ```
 
 7. Docker Desktop menyalakan aplikasi otomatis setiap Windows dinyalakan, selama pilihan *Start Docker Desktop when you sign in* aktif.
+8. Masuk dengan `ADMIN_EMAIL` dan `ADMIN_PASSWORD` dari file `.env`, lalu ganti password itu di
+   **Lainnya → Ganti password**.
 
 Perintah harian di Windows dijalankan dari `C:\ib-ternak` di PowerShell:
 
@@ -151,14 +153,19 @@ Salin sertifikat dari komputer pos ke HP (kabel USB, Bluetooth, atau kirim lewat
 
 1. Di komputer pos atau HP admin, buka **Pos IB** dari menu admin. Halaman ini menampilkan **alamat** dan **kode QR**.
 2. Di HP, pindai QR itu dengan kamera, atau ketik alamatnya di Chrome, misalnya `https://192.168.1.10`.
-3. Langkah pertama admin dinas setelah instal: buka menu **Wilayah** (di HP: **Lainnya → Wilayah**),
+3. Admin dinas masuk dengan password awal, lalu langsung menggantinya: **Lainnya → Ganti password**
+   (isi password lama, password baru minimal 8 karakter, dan ulangi). Fitur ini butuh sambungan ke
+   server pos. Setelah diganti, HP atau komputer lain yang masuk dengan akun itu harus masuk lagi,
+   dan PIN di perangkat itu tidak berlaku lagi.
+4. Langkah pertama admin dinas setelah instal: buka menu **Wilayah** (di HP: **Lainnya → Wilayah**),
    lalu buat **kelompok** (KTT) dan **desa** di bawahnya. Tanpa desa, peternak belum bisa
    ditambahkan; tanpa kelompok, akun petugas dan admin kelompok belum bisa dibuat.
-4. Setelah itu tambah peternak di menu **Peternak**, dan buat akun petugas serta peternak di menu
+5. Setelah itu tambah peternak di menu **Peternak**, dan buat akun petugas serta peternak di menu
    **Pengguna**. Admin kelompok bisa menambah desa di kelompoknya sendiri.
-5. Masuk dengan akun masing-masing.
-6. Pasang ke layar utama: di Chrome, ketuk menu **⋮**, lalu **Instal aplikasi** atau **Tambahkan ke layar utama**. Ikon sapi hijau **IB Ternak** akan muncul.
-7. Sejak itu aplikasi tetap bisa dibuka dan dipakai **tanpa sinyal**. Catatan terkirim ke server pos begitu HP kembali tersambung ke Wi-Fi pos.
+6. Masuk dengan akun masing-masing. Minta setiap pengguna mengganti password awal dari admin di
+   **Lainnya → Ganti password**.
+7. Pasang ke layar utama: di Chrome, ketuk menu **⋮**, lalu **Instal aplikasi** atau **Tambahkan ke layar utama**. Ikon sapi hijau **IB Ternak** akan muncul.
+8. Sejak itu aplikasi tetap bisa dibuka dan dipakai **tanpa sinyal**. Catatan terkirim ke server pos begitu HP kembali tersambung ke Wi-Fi pos.
 
 ## 6. Cadangan dan pemulihan
 
@@ -221,6 +228,7 @@ Server menyala otomatis setiap komputer dinyalakan.
 | Kamera tidak menyala di Scan | Aplikasi harus dibuka lewat `https://`. Izinkan kamera: ikon gembok di samping alamat → Izin → Kamera |
 | Pemasangan lama di Raspberry Pi | Wajar untuk pertama kali (10–20 menit). Pastikan memakai Raspberry Pi OS **64-bit** |
 | Lupa password admin | Admin dinas lain bisa mengatur ulang di menu **Pengguna**. Bila tidak ada admin lain, hubungi pengelola teknis |
+| Ingin mengganti password sendiri | **Lainnya → Ganti password** (semua peran, butuh sambungan ke server pos) |
 | Komputer pos rusak | Pasang di komputer baru, lalu pulihkan cadangan terakhir dari flashdisk (salin ke folder `backups/`, lalu `./scripts/pos.sh pulihkan <nama-file>`) atau impor JSON terakhir |
 
 ---

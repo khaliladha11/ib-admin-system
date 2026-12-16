@@ -1,5 +1,6 @@
 // Kalimat yang ramah untuk setiap jenis error.
 import {
+  Clock,
   CloudOff,
   KeyRound,
   OctagonAlert,
@@ -64,6 +65,15 @@ export function describeError(error: unknown): FriendlyError {
       body: 'Masuk dengan nomor HP atau email Anda. Data di HP ini tidak hilang.',
       items: [],
       tone: 'alarm',
+    };
+  }
+  if (error instanceof ApiRequestError && error.status === 429) {
+    return {
+      icon: Clock,
+      title: 'Terlalu banyak percobaan',
+      body: error.message,
+      items: [],
+      tone: 'warn',
     };
   }
   if (error instanceof ApiRequestError && error.status === 403) {

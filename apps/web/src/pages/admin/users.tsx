@@ -439,6 +439,18 @@ function UserForm({
         </Button>
       </form>
 
+      {user && self && (
+        <section className="surface flex flex-col gap-3 self-start p-4">
+          <h2 className="text-lg font-bold">Password Anda</h2>
+          <p className="text-muted-foreground">
+            Password akun sendiri diganti lewat Lainnya, dengan memasukkan password lama.
+          </p>
+          <Button asChild variant="outline" className="self-start">
+            <Link to="/ganti-password">Ganti password</Link>
+          </Button>
+        </section>
+      )}
+
       {user && !self && (
         <section className="surface flex flex-col gap-3 self-start p-4">
           <h2 className="text-lg font-bold">Atur ulang password</h2>

@@ -50,6 +50,7 @@ inseminator, dan admin kelompok/dinas.
   6.2 Laporan selesai (S/C, CR IB pertama, tren permintaan, waktu respons; Excel + cetak A4).
   6.3 ekspor iSIKHNAS selesai (halaman `/isikhnas`, pesan SMS, tanda sudah dilaporkan). Semua langkah
   di PROMPTS.md selesai kecuali 5.2 (menunggu pilot).
+- Sesudah v1.1.0: **Ganti password** sendiri selesai (Lainnya → Ganti password, semua peran).
 - Rilis v1.1.0 disiapkan (versi 1.1.0, CHANGELOG, `docs/rilis/v1.1.0.md`); tag `v1.1.0` dan GitHub
   Release dibuat manual oleh pemilik repo.
 - Sesudah 6.3: fitur **Wilayah** selesai (kelola kelompok/desa di instalasi tanpa data contoh, pesan
@@ -125,6 +126,8 @@ inseminator, dan admin kelompok/dinas.
   desa → petugas → peternak + akun, peternak menambah sapi + minta IB, admin menugaskan, petugas
   mencatat IB → `7-wilayah-*.png`. Hanya project ini: `E2E_ONLY_FRESH=1 pnpm --filter @ib/web exec
   playwright test --project fresh` (juga job CI).
+- `password.spec.ts` (project `hp`): petugas baru dibuat lewat API, dua HP masuk; ganti password
+  offline/salah/berhasil, HP lain dikeluarkan dan PIN-nya tidak berlaku → `8-ganti-password*.png`.
 - `pnpm build` — build produksi web
 - `pnpm e2e` — Playwright 360×740 (`apps/web/e2e/`): menyalakan server port 3100 dengan
   `data/e2e.sqlite` yang diisi ulang + Vite port 5174, lalu menyimpan screenshot ke
@@ -330,6 +333,15 @@ inseminator, dan admin kelompok/dinas.
   `useLocations` menyembunyikan yang terhapus. Halaman `pages/admin/locations.tsx` + model
   `locations-model.ts`; keadaan kosong `need-locations.tsx` di form peternak/pengguna. Bootstrap:
   `FIRST_GROUP_NAME`/`FIRST_VILLAGE_NAME` (opsional, ditanya `install.sh`).
+- Ganti password: aturan di `packages/shared/src/auth/password.ts` (`changePasswordSchema`,
+  `checkPasswordChange`, `MIN_PASSWORD_LENGTH`, `newPasswordSchema` dipakai juga `/api/users`).
+  `POST /api/auth/password` (routes/auth.ts): limiter login dengan kunci `user:<id>`, password lama
+  salah → 400 `fieldErrors.currentPassword`, sukses → `revokeSessions` (sesi lain diberi `deletedAt`,
+  bukan dihapus) + audit `passwordChanged`. Sesi yang dicabut menjawab 401 dengan
+  `details.reason = 'password_changed'` (`requireUser`); atur ulang admin memakai cara yang sama.
+  Web: sinkron yang menerima alasan itu memanggil `endLocalSession` (hapus sesi + PIN, kunci; data
+  tetap) dan layar Masuk menampilkan pesannya (`useSignInReason`). Halaman `pages/change-password.tsx`
+  (`/ganti-password`, online-only lewat `useOnline` + `NetworkError`).
 - Pesan validasi: `friendlyIssues` (`packages/shared/src/validation/messages.ts`) mengubah issue Zod
   menjadi kalimat Indonesia (label kolom di `FIELD_LABELS`); dipakai `fromZodIssues` (web) dan
   `validationBody` (server: `message` + `details.messages`). Pesan khusus skema yang sudah Indonesia

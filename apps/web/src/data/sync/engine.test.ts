@@ -11,6 +11,8 @@ import {
   type Call,
 } from '@/test/data-fixtures';
 
+import { isUnlocked } from '../lock';
+import { hasPin, setPin } from '../pin';
 import { pendingEntries, pendingRowIds, rejectedEntries, reviewEntries } from '../outbox';
 
 /** Satu halaman GET /api/sync/pull. */
@@ -191,6 +193,28 @@ describe('pushOutbox', () => {
     expect((await t.sync.pushOutbox()).stopped).toBe('unauthenticated');
     expect(await pendingEntries(t.db)).toHaveLength(1);
     expect((await t.db.getMeta('sync'))?.needsLogin).toBe(true);
+    // Sesi kedaluwarsa biasa: HP tetap bisa dipakai offline (sesi lokal tidak dihapus).
+    expect(await t.db.getMeta('session')).toBeDefined();
+  });
+
+  it('401 karena password diganti di perangkat lain: sesi dan PIN HP ini dihapus, data tetap', async () => {
+    const message = 'Password akun ini sudah diganti. Masuk lagi dengan password baru.';
+    const t = await createTestLayer('inseminator', () => ({
+      status: 401,
+      body: {
+        error: { code: 'UNAUTHENTICATED', message, details: { reason: 'password_changed' } },
+      },
+    }));
+    await setPin(t.db, '2468');
+    await t.repo.createAnimal({ farmerId: t.farmer.id, sex: 'F' });
+
+    expect((await t.sync.pushOutbox()).stopped).toBe('unauthenticated');
+    expect(await t.db.getMeta('session')).toBeUndefined();
+    expect(await hasPin(t.db)).toBe(false);
+    expect(isUnlocked()).toBe(false);
+    expect(await t.db.getMeta('sync')).toMatchObject({ needsLogin: true, lastError: message });
+    // Catatan yang belum terkirim tetap ada dan terkirim setelah masuk lagi.
+    expect(await pendingEntries(t.db)).toHaveLength(1);
   });
 });
 

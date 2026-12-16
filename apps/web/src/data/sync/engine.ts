@@ -9,6 +9,7 @@
 //   tanpa hasil (gangguan server di tengah batch) → dicoba lagi dengan backoff
 // Seluruh request: 401 → berhenti, perlu masuk lagi; jaringan/5xx → berhenti + backoff.
 import {
+  isSessionRevoked,
   animalSchema,
   animalTagSchema,
   assignmentSchema,
@@ -43,6 +44,7 @@ import {
   type OutboxEntry,
 } from '../outbox';
 import { ApiRequestError, NetworkError, type ApiClient } from './api';
+import { endLocalSession } from './auth';
 
 export type SyncStop = 'offline' | 'unauthenticated' | 'backoff' | null;
 
@@ -156,6 +158,17 @@ export function createSyncEngine(
     await db.setMeta('sync', { ...current, ...patch });
   }
 
+  /**
+   * Server menjawab 401. Sesi kedaluwarsa biasa: tandai perlu masuk lagi, aplikasi tetap bisa
+   * dipakai offline. Sesi diakhiri karena password diganti (di HP lain atau oleh admin): sesi dan
+   * PIN di HP ini dihapus, jadi aplikasi hanya terbuka lagi dengan password baru. Data yang belum
+   * terkirim tetap ada dan terkirim setelah masuk.
+   */
+  async function unauthenticated(err: ApiRequestError) {
+    await updateState({ needsLogin: true, lastError: err.message });
+    if (isSessionRevoked(err.details)) await endLocalSession(db);
+  }
+
   /** Entri diterima server: hapus dari outbox, buang baris sementara, simpan versi server. */
   async function accept(entry: OutboxEntry, body: unknown) {
     const rows = body === undefined ? {} : serverRows(entry, body);
@@ -194,7 +207,7 @@ export function createSyncEngine(
         });
       } catch (err) {
         if (err instanceof ApiRequestError && err.status === 401) {
-          await updateState({ needsLogin: true, lastError: err.message });
+          await unauthenticated(err);
           return { ...result, stopped: 'unauthenticated' };
         }
         const message = err instanceof Error ? err.message : String(err);
@@ -317,7 +330,7 @@ export function createSyncEngine(
       return { ...push, pulled: await pullChanges() };
     } catch (err) {
       if (err instanceof ApiRequestError && err.status === 401) {
-        await updateState({ needsLogin: true, lastError: err.message });
+        await unauthenticated(err);
         return { ...push, stopped: 'unauthenticated', pulled: null };
       }
       if (err instanceof NetworkError || err instanceof ApiRequestError) {
